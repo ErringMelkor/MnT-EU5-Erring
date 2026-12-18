@@ -148,3 +148,10 @@ mnt_east_china_extra_popcap = {
 	local_population_capacity = 50
 	local_population_capacity_modifier = 0.50
 }
+
+#Java
+
+mnt_java_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 10
+}

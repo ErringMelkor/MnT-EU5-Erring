@@ -259,6 +259,14 @@ mnt_popcap_bandaid_on_start = {
 				add_location_modifier = { modifier = mnt_east_china_popcap mode = add }
 			}
 		}
+
+		#Java
+
+		area:java_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_java_popcap mode = add }
+			}
+		}
 		
 
 	}
