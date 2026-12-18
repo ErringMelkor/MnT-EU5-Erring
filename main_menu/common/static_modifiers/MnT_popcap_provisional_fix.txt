@@ -1,0 +1,150 @@
+mnt_nile_popcap = {
+	game_data = { category = location }
+	local_population_capacity = 10
+	local_population_capacity_modifier = 0.35
+}
+
+mnt_nile_extra_popcap = {
+	game_data = { category = location }
+	local_population_capacity = 35
+	local_population_capacity_modifier = 0.35
+}
+
+mnt_tinnis_popcap = {
+	game_data = { category = location }
+	local_population_capacity = 35
+	local_population_capacity_modifier = 0.1
+}
+
+mnt_upper_nile_popcap = {
+	game_data = { category = location }
+	local_population_capacity = 5
+	local_population_capacity_modifier = 0.10
+}
+
+mnt_nubia_popcap = {
+	game_data = { category = location }
+	local_population_capacity = 15
+	local_population_capacity_modifier = 0.15
+}
+
+mnt_nubia_extra_popcap = {
+	game_data = { category = location }
+	local_population_capacity = 20
+	local_population_capacity_modifier = 0.25
+}
+
+mnt_north_yemen_popcap = {
+	game_data = { category = location }
+	local_population_capacity = 15
+	local_population_capacity_modifier = 0.1
+}
+
+mnt_south_yemen_popcap = {
+	game_data = { category = location }
+	local_population_capacity = 20
+	local_population_capacity_modifier = 0.25
+}
+
+mnt_mesoamerica_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 10	
+}
+
+mnt_xilotepec_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 25	
+}
+
+mnt_andes_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 12.5
+}
+
+#India
+
+mnt_sindh_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 35
+	local_population_capacity_modifier = 0.15
+}
+
+mnt_rajputana_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 30
+	local_population_capacity_modifier = 0.30
+}
+
+mnt_punjab_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 25
+	local_population_capacity_modifier = 0.10
+}
+
+mnt_hindostan_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 35
+	local_population_capacity_modifier = 0.25
+}
+
+mnt_bhojpur_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 25	
+}
+
+mnt_mithila_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 25
+	local_population_capacity_modifier = 0.25
+}
+
+mnt_bengal_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 25
+}
+
+mnt_central_india_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 25
+}
+
+mnt_maharashtra_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 45
+	local_population_capacity_modifier = 0.25
+}
+
+mnt_karnakassala_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 25
+	local_population_capacity_modifier = 0.25
+}
+
+mnt_andhra_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 15
+}
+
+mnt_tamil_land_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 15
+}
+
+#China
+
+mnt_north_china_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 20	
+}
+
+mnt_east_china_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 35
+	local_population_capacity_modifier = 0.35
+}
+
+mnt_east_china_extra_popcap = {
+	game_data = { category = location }	
+	local_population_capacity = 50
+	local_population_capacity_modifier = 0.50
+}

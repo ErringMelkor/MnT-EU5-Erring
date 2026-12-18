@@ -1,0 +1,266 @@
+on_game_start = {
+	on_actions = {
+		mnt_popcap_bandaid_on_start
+	}
+}
+
+#Popcap bandaid for key regions
+
+mnt_popcap_bandaid_on_start = {
+	effect = {
+		#Lower Egypt
+		area:lower_egypt_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_nile_popcap mode = add }
+			}			
+		}
+		location:cairo = {
+			remove_location_modifier = { modifier = mnt_nile_popcap mode = add }
+			add_location_modifier = { modifier = mnt_nile_extra_popcap mode = add }
+		}
+		location:samanoud = {
+			remove_location_modifier = { modifier = mnt_nile_popcap mode = add }
+			add_location_modifier = { modifier = mnt_nile_extra_popcap mode = add }
+		}
+		location:kafr_saqr = {
+			remove_location_modifier = { modifier = mnt_nile_popcap mode = add }
+			add_location_modifier = { modifier = mnt_nile_extra_popcap mode = add }
+		}
+		location:suez = {
+			remove_location_modifier = { modifier = mnt_nile_popcap mode = add }
+		}
+		location:el_alamein = {
+			remove_location_modifier = { modifier = mnt_nile_popcap mode = add }
+		}
+		location:matruh = {
+			remove_location_modifier = { modifier = mnt_nile_popcap mode = add }
+		}
+		location:sallum = {
+			remove_location_modifier = { modifier = mnt_nile_popcap mode = add }
+		}
+		location:tinnis = {
+			remove_location_modifier = { modifier = mnt_nile_popcap mode = add }
+			add_location_modifier = { modifier = mnt_tinnis_popcap mode = add }		
+		}
+		#Upper Egypt
+		area:upper_egypt_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_upper_nile_popcap mode = add }
+			}			
+		}
+		location:saint_paul_anchorite = {
+			remove_location_modifier = { modifier = mnt_upper_nile_popcap mode = add }
+		}
+		location:saint_anthony = {
+			remove_location_modifier = { modifier = mnt_upper_nile_popcap mode = add }
+		}
+		location:ras_gharib = {
+			remove_location_modifier = { modifier = mnt_upper_nile_popcap mode = add }
+		}
+		location:el_qoseir = {
+			remove_location_modifier = { modifier = mnt_upper_nile_popcap mode = add }
+		}
+		location:safaga = {
+			remove_location_modifier = { modifier = mnt_upper_nile_popcap mode = add }
+		}
+		#Nubia (Areas: Nubia, Kordofan, Butana)
+		area:nubia_proper_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_nubia_popcap mode = add }
+			}			
+		}
+		location:shemkhiya = {
+			remove_location_modifier = { modifier = mnt_nubia_popcap mode = add }
+			add_location_modifier = { modifier = mnt_nubia_extra_popcap mode = add }
+		}
+		location:al_jeblien = {
+			remove_location_modifier = { modifier = mnt_nubia_popcap mode = add }
+			add_location_modifier = { modifier = mnt_nubia_extra_popcap mode = add }
+		}
+		area:darfur_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_nubia_popcap mode = add }
+			}			
+		}
+		location:kosa = {
+			remove_location_modifier = { modifier = mnt_nubia_popcap mode = add }
+			add_location_modifier = { modifier = mnt_nubia_extra_popcap mode = add }
+		}
+		area:butana_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_nubia_popcap mode = add }
+			}			
+		}
+		location:shendi = {
+			remove_location_modifier = { modifier = mnt_nubia_popcap mode = add }
+			add_location_modifier = { modifier = mnt_nubia_extra_popcap mode = add }
+		}
+		location:atbara = {
+			remove_location_modifier = { modifier = mnt_nubia_popcap mode = add }
+			add_location_modifier = { modifier = mnt_nubia_extra_popcap mode = add }
+		}
+		#Yemen
+		area:north_yemen_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_north_yemen_popcap mode = add }
+			}			
+		}
+		area:south_yemen_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_south_yemen_popcap mode = add }
+			}			
+		}
+
+		#Mesoamerica
+		area:xilotepec_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_xilotepec_popcap mode = add }
+			}			
+		}
+		area:tlaxcala_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_mesoamerica_popcap mode = add }
+			}			
+		}
+		area:mexihko_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_mesoamerica_popcap mode = add }
+			}			
+		}
+		area:tochtepec_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_mesoamerica_popcap mode = add }
+			}			
+		}
+		area:chilapan_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_mesoamerica_popcap mode = add }
+			}			
+		}
+
+		#Andes
+		region:andes_region = {
+			every_location_in_region = {
+				add_location_modifier = { modifier = mnt_andes_popcap mode = add }
+			}			
+		}
+
+		#India
+		area:sindh_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_sindh_popcap mode = add }
+			}			
+		}
+
+		area:rajputana_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_rajputana_popcap mode = add }
+			}			
+		}
+
+		area:punjab_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_punjab_popcap mode = add }
+			}			
+		}
+
+		#Hindostan doab-rokhilkhand-awadh
+		area:doab_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_hindostan_popcap mode = add }
+			}			
+		}
+		area:rokhilkhand_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_hindostan_popcap mode = add }
+			}			
+		}
+		area:awadh_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_hindostan_popcap mode = add }
+			}			
+		}
+
+		area:bhojpur_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_bhojpur_popcap mode = add }
+			}			
+		}
+
+		area:mithila_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_mithila_popcap mode = add }
+			}		
+		}
+
+		area:bengal_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_bengal_popcap mode = add }
+			}		
+		}
+
+		#Central India
+		region:central_india_region = {
+			every_location_in_region = {
+				add_location_modifier = { modifier = mnt_central_india_popcap mode = add }
+			}			
+		}
+
+		#Deccan
+
+		area:maharashtra_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_maharashtra_popcap mode = add }
+			}		
+		}
+		area:karnakassala_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_karnakassala_popcap mode = add }
+			}
+		}
+		area:andhra_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_andhra_popcap mode = add }
+			}
+		}
+		area:tamil_land_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_tamil_land_popcap mode = add }
+			}
+		}
+
+		#North China
+
+		area:haiyou_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_north_china_popcap mode = add }
+			}
+		}
+		area:shandong_area = {
+			every_location_in_area = {
+				add_location_modifier = { modifier = mnt_north_china_popcap mode = add }
+			}
+		}
+
+		region:east_china_region = {
+			every_location_in_region = {
+				add_location_modifier = { modifier = mnt_east_china_popcap mode = add }
+			}
+		}
+		area:jiangnan_area = {
+			every_location_in_area = {
+				remove_location_modifier = { modifier = mnt_east_china_popcap mode = add }
+				add_location_modifier = { modifier = mnt_east_china_popcap mode = add }
+			}
+		}
+		area:zhejiang_area = {
+			every_location_in_area = {
+				remove_location_modifier = { modifier = mnt_east_china_popcap mode = add }
+				add_location_modifier = { modifier = mnt_east_china_popcap mode = add }
+			}
+		}
+		
+
+	}
+}
+
