@@ -30,3 +30,8 @@ location_production_score = {
 location_culture_score = {
 	texture = "gfx/interface/icons/MEIOU_EU5_Logo.png"
 }
+
+research_maintenance = {
+	alias = { research_maintenance_s }
+	texture = "modifier_types/has_research_maintenance"
+}

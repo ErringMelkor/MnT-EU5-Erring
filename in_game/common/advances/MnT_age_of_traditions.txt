@@ -39,3 +39,8 @@ REPLACE:city_building_advance = {
 
 	requires = agriculture_advance
 }
+
+
+INJECT:written_alphabet = {
+    has_research_maintenance = yes
+}

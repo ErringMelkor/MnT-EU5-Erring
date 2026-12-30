@@ -1,0 +1,6 @@
+research_maintenance = {
+	none = MAINTENANCE_TRIGGER
+	global = MAINTENANCE_TRIGGER
+	first = FIRST_MAINTENANCE_TRIGGER
+	third = THIRD_MAINTENANCE_TRIGGER
+}
