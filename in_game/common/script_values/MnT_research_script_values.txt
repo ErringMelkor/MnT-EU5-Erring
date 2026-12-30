@@ -1,0 +1,3 @@
+research_value_final = {
+    value = 1
+}

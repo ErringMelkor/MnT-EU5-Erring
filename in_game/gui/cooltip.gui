@@ -5311,3 +5311,13 @@ container = {
 		}
 	}
 }
+
+
+container = {
+	alwaystransparent = no
+	name = "ResearchExpenseSettingTooltip"
+	container = {
+		datacontext = "[Country.GetEconomy]"
+		using = ResearchExpenseSettingParentTooltip
+	}
+}

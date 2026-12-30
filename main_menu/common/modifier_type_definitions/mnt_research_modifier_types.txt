@@ -14,7 +14,8 @@ research_maintenance_cost_efficiency = {
 	}
 }
 
-research_maintenance ={
+#boolean
+has_research_maintenance ={
 	boolean=yes
 	game_data={
 		category=country

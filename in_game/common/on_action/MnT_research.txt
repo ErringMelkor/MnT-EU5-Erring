@@ -1,0 +1,19 @@
+on_game_start = {
+	on_actions = {
+    	research_value_on_action
+    }
+}
+
+research_value_on_action = {
+	trigger = {
+		always = yes
+	}
+	effect = {
+		every_country = {
+			set_variable = {
+				name = research_value_var
+				value = 0
+			}		
+		}	
+	}
+}

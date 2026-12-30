@@ -1,0 +1,11 @@
+research_speed_automod = {
+    potential_trigger = {
+        has_variable = research_value_var  
+    }
+
+    scales_with = {
+        value = research_value_final
+    }
+
+    research_speed = 1
+}

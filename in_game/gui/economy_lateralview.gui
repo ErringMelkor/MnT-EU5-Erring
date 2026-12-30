@@ -4056,6 +4056,113 @@ lateralview = {
 												}
 											}
 
+											#research investment
+											adjustable_budget_card = {
+												layoutpolicy_horizontal = expanding
+												size = { -1 55 }
+												blockoverride "header_color" {
+													using = color_economy_texture
+												}
+
+												visible = "[EconomyView.CanDoResearchMaintenance]"
+
+												blockoverride "top_widget" {
+													hbox = {
+														margin = { 5 0 }
+														spacing = 5
+
+														icon = {
+															size = { 24 24 }
+															texture = "gfx/interface/icons/flat_icons/balance/cost_of_stability.dds" #icon of the main slide
+															texture_density = 2
+														}
+
+														text_single = {
+															using = layoutpolicy_expanding
+															autoresize = no
+															align = left|nobaseline
+															text = "EXPENSE_RESEARCH"
+															default_format = "#explanation_link"
+														}
+
+														text_single = {
+															autoresize = yes
+															align = right|nobaseline
+															raw_text = "[EconomyView.GetExpenseSettingBreakdown('research_maintenance')|2+=]@expense!"
+														}
+														
+														tooltipwidget = {
+															using = ResearchExpenseSettingParentTooltip	
+															blockoverride "content_datacontext" {
+																datacontext = "[Player.GetEconomy]"
+															}										
+														}
+													}
+												}
+
+												blockoverride "bottom_widget" {
+													hbox = {
+														margin = { 5 0 }
+														spacing = 5
+
+														widget = { #the slidebar itself
+															using = layoutpolicy_expanding
+															economy_slider = {
+																parentanchor = left|vcenter
+																size = { 110 10 }
+																min = 0
+																max = 1
+																value = "[MaintenanceSetting.GetDefault]"
+																mincap = "[MaintenanceSetting.GetMin]"
+																maxcap = "[MaintenanceSetting.GetMax]"
+
+																onvaluechanged = "[MaintenanceSetting.OnChanged]"
+																onchangefinish = "[MaintenanceSetting.Post]"
+																enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+																blockoverride "economy_slider_dec_button_config"{
+																	enabled = "[EconomyView.IsStabilityDecEnabled]"
+																}
+																blockoverride "economy_slider_inc_button_config"{
+																	enabled = "[EconomyView.IsStabilityIncEnabled]"
+																}
+															}
+
+														}
+														text_single = {
+															autoresize = no
+															align = center|nobaseline
+															size = { 60 20 }
+															raw_text = "[FixedPointToFloat(Player.MakeScope.ScriptValue('research_value_final'))|2+=]@advance!" #The flat ammount displayed in green.
+															# "@" displays the icon to the right of the slidebar
+															tooltipwidget = {
+																ContextualTooltipType = {
+																	blockoverride "title_text" {
+																		text = "MODIFIER_TYPE_NAME_stability_investment" #Tooltip, name in white, upper.
+																	}
+																	blockoverride "title_icon" {
+																		icon = {
+																			using = tooltip_title_icon_size
+																			using = icon_stability #stability icon inside the tooltip
+																		}
+																	}
+
+
+																	blockoverride "concept_link" {
+																		text = [stability|E] #Tooltip, name in blue, lower.
+																	}
+																	blockoverride "tooltip_content" {
+
+																		TooltipStringPairList = {
+																			textcontext = "[EconomyView.GetStabilityInvestmentTooltip]" #Monthly change with the details.
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}											
+
 											#stability investment
 											adjustable_budget_card = {
 												layoutpolicy_horizontal = expanding
