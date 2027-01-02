@@ -14,6 +14,8 @@
 		#M&T added: Impact on Tribes estate
 		tribes_estate_levy_size = -0.5 #added in MnT
 		global_tribes_estate_power = -0.5 #added in MnT
+		cossacks_estate_levy_size = -0.5 #M&T added
+		global_cossacks_estate_power = -0.5 #M&T added
 	}
 	right_modifier = {
 		#Estate happy as they are boss
@@ -29,6 +31,7 @@
 
 		#M&T added: Impact on Tribes estate
 		global_tribes_estate_power = 0.5 #added in MnT
+		global_cossacks_estate_power = 0.5 #M&T added
 	}
 
 	opinion_importance_multiplier = 0.5
@@ -93,7 +96,7 @@ REPLACE:serfdom_vs_free_subjects = {
 
 REPLACE:capital_economy_vs_traditional_economy = {
 	left_modifier = {
-		global_production_efficiency = huge_production_efficiency_bonus
+		global_production_efficiency = 0.25      #M&T buffed from 0.1
 		#MnT removed: bank_interest = -0.03 (bypassed 2.5% variable-credit floor; replaced with bounded credit modifiers below)
 		global_building_establishment_speed = 0.2
 		global_build_buildings_efficiency = 0.2
@@ -141,5 +144,12 @@ INJECT:spiritualist_vs_humanist = {
 INJECT:quality_vs_quantity = {
 	left_modifier = {
 		mnt_wealth_army_indiscipline = mnt_wealth_quality_army_indiscipline
+	}
+}
+
+#Innovative make minds go vroom; aka buff innovative to make it actually viable
+INJECT:traditionalist_vs_innovative = {
+	right_modifier = {
+		research_speed = 0.15   #Yes this is added monthly base progress
 	}
 }

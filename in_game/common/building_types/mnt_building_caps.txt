@@ -13,11 +13,12 @@
 
 
 REPLACE:cannon_maker = {
+	ai_construct_weight = mnt_ai_weight_cannon_maker
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_cannons mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_cannons mnt_level_cost_production mnt_fprod_incorporable }
 	is_foreign = no
 	pop_type = burghers
-	max_levels = cannons_guild_max_level
+	max_levels = mnt_domestic_cannon_maker_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -25,6 +26,9 @@ REPLACE:cannon_maker = {
 	employment_size = guild_employment
 	
 	
+	location_potential = { hidden_trigger = { is_city = yes } }
+
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -57,13 +61,18 @@ REPLACE:cannon_maker = {
 	
 	construction_demand = guild_construction
 	
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_cannons_output_modifier = mnt_wealth_cannons_output_per_level
+	}
 }
 REPLACE:cannon_workshop = {
+	ai_construct_weight = mnt_ai_weight_cannon_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = cannons_workshop_max_level
+	max_levels = mnt_domestic_cannon_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -72,6 +81,9 @@ REPLACE:cannon_workshop = {
 	
 	obsolete = cannon_maker
 	
+	location_potential = { hidden_trigger = { is_city = yes } }
+
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -100,16 +112,21 @@ REPLACE:cannon_workshop = {
 	}
 
 	
-	custom_tags = { mnt_demand_workshop_construction workshop mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_cannons mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_urban_only mnt_demand_workshop_construction workshop mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_cannons mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = workshop_construction
 	
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_cannons_output_modifier = mnt_wealth_cannons_output_per_level
+	}
 }
 REPLACE:cannon_foundry = {
+	ai_construct_weight = mnt_ai_weight_cannon_foundry
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = cannons_manufactory_max_level #Mass Production
+	max_levels = mnt_domestic_cannon_foundry_max_level #Mass Production
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -117,6 +134,9 @@ REPLACE:cannon_foundry = {
 	employment_size = manufactory_employment
 	
 	
+	location_potential = { hidden_trigger = { is_city = yes } }
+
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -138,21 +158,29 @@ REPLACE:cannon_foundry = {
 		mnt_cannon_foundry_maintenance
 	}
 
-	custom_tags = { midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_mill_construction mnt_output_cannons mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_urban_only midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_mill_construction mnt_output_cannons mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = mill_construction
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_cannons_output_modifier = mnt_wealth_cannons_output_per_level
+	}
 }
 
 
 
 
 REPLACE:hand_cannon_guild = {
+	ai_construct_weight = mnt_ai_weight_hand_cannon_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
 	is_foreign = no
 	pop_type = burghers
-	max_levels = firearms_basic_max_level
+	max_levels = mnt_domestic_hand_cannon_guild_max_level
 	category = weapons_industry_category
 	employment_size = manufactory_employment		#yes.. its early and require more
+	location_potential = { hidden_trigger = { is_city = yes } }
+
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -169,15 +197,19 @@ REPLACE:hand_cannon_guild = {
 		mnt_hand_cannon_guild_maintenance
 	}
 	construction_demand = guild_construction
-	modifier = {}
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_firearms_output_modifier = mnt_wealth_firearms_output_per_level
+	}
 }
 REPLACE:gun_smith = {
+	ai_construct_weight = mnt_ai_weight_gun_smith
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 1
 	is_foreign = no
 	pop_type = burghers
-	max_levels = firearms_guild_max_level
+	max_levels = mnt_domestic_gun_smith_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -185,6 +217,9 @@ REPLACE:gun_smith = {
 	employment_size = guild_employment
 	
 	
+	location_potential = { hidden_trigger = { is_city = yes } }
+
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -219,14 +254,17 @@ REPLACE:gun_smith = {
 	construction_demand = guild_construction
 	
 	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_firearms_output_modifier = mnt_wealth_firearms_output_per_level
 	}
 }
 REPLACE:guns_workshop = {
+	ai_construct_weight = mnt_ai_weight_guns_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = firearms_workshop_max_level
+	max_levels = mnt_domestic_guns_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -234,6 +272,9 @@ REPLACE:guns_workshop = {
 	employment_size = workshop_employment
 	
 	
+	location_potential = { hidden_trigger = { is_city = yes } }
+
+	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -265,12 +306,15 @@ REPLACE:guns_workshop = {
 	construction_demand = workshop_construction
 	
 	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_firearms_output_modifier = mnt_wealth_firearms_output_per_level
 	}
-	custom_tags = { mnt_demand_workshop_construction workshop mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_urban_only mnt_demand_workshop_construction workshop mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
 }
 
 
 REPLACE:glass_guild = {
+	ai_construct_weight = mnt_ai_weight_glass_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	# The AI ignores a rural building if an urban-only building makes the same good.
 	# rural_settlement = yes stops that. is_city in location_potential keeps the original urban limit but avoids the AI restrictions.
@@ -280,7 +324,7 @@ REPLACE:glass_guild = {
 	audio_tier = 1
 	is_foreign = no
 	pop_type = burghers
-	max_levels = glass_guild_max_level
+	max_levels = mnt_domestic_glass_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 
 	category = basic_industry_category
@@ -317,11 +361,14 @@ REPLACE:glass_guild = {
 	construction_demand = guild_construction
 	
 	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_glass_output_modifier = mnt_wealth_glass_output_per_level
 	}
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { guild mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_glass mnt_level_cost_production mnt_fprod_incorporable }
 }
 REPLACE:glass_workshop = {
+	ai_construct_weight = mnt_ai_weight_glass_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	location_potential = { hidden_trigger = { is_city = yes } }
 	# The AI ignores a rural building if an urban-only building makes the same good.
@@ -331,7 +378,7 @@ REPLACE:glass_workshop = {
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = glass_workshop_max_level
+	max_levels = mnt_domestic_glass_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 
 	category = basic_industry_category
@@ -365,8 +412,13 @@ REPLACE:glass_workshop = {
 	custom_tags = { mnt_demand_workshop_construction workshop mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_glass mnt_level_cost_production mnt_fprod_incorporable }
 	obsolete = glass_guild
 
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_glass_output_modifier = mnt_wealth_glass_output_per_level
+	}
 }
 REPLACE:glassworks = {
+	ai_construct_weight = mnt_ai_weight_glassworks
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	location_potential = { hidden_trigger = { is_city = yes } }
 	# The AI ignores a rural building if an urban-only building makes the same good.
@@ -376,7 +428,7 @@ REPLACE:glassworks = {
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = glass_manufactory_max_level
+	max_levels = mnt_domestic_glassworks_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = basic_industry_category
@@ -408,8 +460,13 @@ REPLACE:glassworks = {
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { midgame_manufactory mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_glass mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = manufactory_construction
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_glass_output_modifier = mnt_wealth_glass_output_per_level
+	}
 }
 REPLACE:glass_mill = {
+	ai_construct_weight = mnt_ai_weight_glass_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	location_potential = { hidden_trigger = { is_city = yes } }
 	# The AI ignores a rural building if an urban-only building makes the same good.
@@ -420,7 +477,7 @@ REPLACE:glass_mill = {
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = glass_mills_max_level
+	max_levels = mnt_domestic_glass_mill_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = basic_industry_category
@@ -456,10 +513,14 @@ REPLACE:glass_mill = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
+	modifier = {
+		local_glass_output_modifier = mnt_wealth_glass_output_per_level
+	}
 }
 
 
 REPLACE:jewelry_guild = {
+	ai_construct_weight = mnt_ai_weight_jewelry_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	location_potential = { hidden_trigger = { is_city = yes } }
 	# The AI ignores a rural building if an urban-only building makes the same good.
@@ -469,7 +530,7 @@ REPLACE:jewelry_guild = {
 	audio_tier = 1
 	is_foreign = no
 	pop_type = burghers
-	max_levels = jewelry_guild_max_level
+	max_levels = mnt_domestic_jewelry_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 
 	category = consumer_goods_category
@@ -512,6 +573,10 @@ REPLACE:jewelry_guild = {
 	custom_tags = { guild mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_jewelry mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
 	
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_jewelry_output_modifier = mnt_wealth_jewelry_output_per_level
+	}
 }
 
 
@@ -543,6 +608,7 @@ REPLACE:jewelry_guild = {
 #}
 
 REPLACE:apothecary = {
+	ai_construct_weight = mnt_ai_weight_apothecary
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	location_potential = { hidden_trigger = { is_city = yes } }
 	# mnt_urban_only hides the rural icon in the building tooltip.
@@ -554,7 +620,7 @@ REPLACE:apothecary = {
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = medicaments_guild_max_level
+	max_levels = mnt_domestic_apothecary_max_level
 	startup_ramp_target = guild_startup_ramp_target
 
 
@@ -583,6 +649,10 @@ REPLACE:apothecary = {
 		mnt_ancient_medicine_apotechary
 	}
 	construction_demand = guild_construction
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_medicaments_output_modifier = mnt_wealth_medicaments_output_per_level
+	}
 }
 
 
@@ -590,6 +660,7 @@ REPLACE:apothecary = {
 
 
 REPLACE:saltpeter_guild = {
+	ai_construct_weight = mnt_ai_weight_saltpeter_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	# The AI ignores a rural building if an urban-only building makes the same good.
 	# rural_settlement = yes stops that. is_city in location_potential keeps the original urban limit but avoids the AI restrictions.
@@ -598,7 +669,7 @@ REPLACE:saltpeter_guild = {
 	rural_settlement = yes
 	is_foreign = no
 	pop_type = burghers
-	max_levels = saltpeter_guild_max_level
+	max_levels = mnt_domestic_saltpeter_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = basic_industry_category
@@ -637,6 +708,10 @@ REPLACE:saltpeter_guild = {
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { guild mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_saltpeter mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_saltpeter_output_modifier = mnt_wealth_saltpeter_output_per_level
+	}
 }
 
 
@@ -677,6 +752,7 @@ REPLACE:saltpeter_guild = {
 
 
 REPLACE:ablaq_palace = {
+	ai_construct_weight = mnt_ai_weight_ablaq_palace
 	increase_per_level_cost = mnt_civic_increase_per_level_cost
 	# The AI ignores a rural building if an urban-only building makes the same good.
 	# rural_settlement = yes stops that. is_city in location_potential keeps the original urban limit but avoids the AI restrictions.
@@ -729,12 +805,14 @@ REPLACE:ablaq_palace = {
 	
 	modifier = {
 		local_cloth_output_modifier = 0.05
+		local_silk_output_modifier = mnt_wealth_silk_output_per_level
 	}
 	# mnt_urban_only hides the rural icon in the building tooltip.
-	custom_tags = { unique_palace mnt_urban_only mnt_level_cost_civic }
+	custom_tags = { unique_palace mnt_urban_only mnt_level_cost_civic mnt_output_silk }
 }
 
 REPLACE:silk_production_guild = {
+	ai_construct_weight = mnt_ai_weight_silk_production_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	# The AI ignores a rural building if an urban-only building makes the same good.
 	# rural_settlement = yes stops that. is_city in location_potential keeps the original urban limit but avoids the AI restrictions.
@@ -749,7 +827,7 @@ REPLACE:silk_production_guild = {
 
 	is_foreign = no
 	pop_type = burghers
-	max_levels = guild_max_level
+	max_levels = mnt_domestic_silk_production_guild_max_level
 
 	employment_size = guild_employment
 	build_time = guild_build_time
@@ -772,5 +850,9 @@ REPLACE:silk_production_guild = {
 
 	possible_production_methods = {
 		mnt_silk_production_guild_maintenance
+	}
+	modifier = {
+		local_burghers_estate_power = mnt_production_burghers_estate_power
+		local_silk_output_modifier = mnt_wealth_silk_output_per_level
 	}
 }
