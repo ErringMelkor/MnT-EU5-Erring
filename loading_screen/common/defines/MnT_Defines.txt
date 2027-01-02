@@ -90,6 +90,23 @@ NAI = {
 	AI_UTILITY_PER_CAPITA_THRESHOLD = 0 #M&T from 0.25
 	AI_UTILITY_PER_CAPITA_BASE_EMPLOYMENT = 1 #M&T from 0.3
 
+	#Tweak to AI conquer desire and antagonism threshold.
+	TARGET_SAFE_ANTAGONISM_FOR_AI = 80 #How much antagonism Ai is willing to take before getting a too much antagonism modifier
+
+
+	CONQUER_DESIRE_POPULATION_FACTOR = 0.05 #Multiplier on Location.GetTotalPopulation(), which is itself scaled (1 unit = 1000 actual pops); 20k pops = 0.5, 100k pops = 2.5, 1M pops = 25
+	CONQUER_DESIRE_TAX_BASE_FACTOR = 0.35 #Per-gold multiplier on potential tax base — 20g = 4, 100g = 20, 350g great-midgame = 70, no per-term cap (saturates against AI_CONQUER_DESIRE_MAX)
+	CONQUER_DESIRE_BASE_SCORE = 25 #Flat base score every candidate location gets
+	CONQUER_DESIRE_DISTANCE_FLOOR_NEAR_HOME = 0.5 #Floor lift for cores / bordering-capital / scripted-preference loosening (0 = no lift, even cores can decay to 0)	
+	CONQUER_DESIRE_CAPITAL_REGION_BONUS = 10 #Per-rank base bonus for being in our capital region (Kingdom+); scaled by rank multiplier	
+	CONQUER_DESIRE_REGION_BONUS = 50 #Maximum region-completion bonus when we already own 100% of the region; ramps linearly from 0 at REGION_RAMP_START
+	CONQUER_DESIRE_REGION_RAMP_START = 0.25 #Ownership ratio at which region-completion bonus starts ramping up
+	CONQUER_DESIRE_THREAT_MIN = 0.5 #Reach multiplier floor when target is overwhelmingly stronger than us
+	CONQUER_DESIRE_THREAT_MAX = 2.5 #Reach multiplier ceiling when target is overwhelmingly weaker than us	
+	AI_CONQUER_DESIRE_DISTANCE_BASE = 350
+	AI_CONQUER_DESIRE_CAPITAL_DISTANCE = 2500 # After this map distance locations starts getting a penalty from being too far away from capital
+
+
 	# The AI limits how many food locations may urbanize by the average base food
 	# yield of the market's RGOs. Food goods carry no food now, so that average is
 	# always zero and would pin every market to the minimum. Both bounds at 1
