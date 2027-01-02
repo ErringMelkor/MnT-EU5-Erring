@@ -5,13 +5,12 @@
 
 # From vanilla plantation_buildings.txt
 REPLACE:sugar_plantation = {
-	ai_construct_weight = mnt_ai_weight_sugar_plantation
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	custom_tags = { mnt_wealth_nobles_estate_construction_allowed mnt_wealth_burghers_estate_construction_allowed mnt_price_expand_rgo_farming mnt_demand_plantation_construction mnt_output_sugar mnt_level_cost_rural mnt_fprod_incorporable }
 	audio_tier = 2
 	is_foreign = no
 	pop_type = slaves
-	max_levels = mnt_domestic_sugar_plantation_max_level
+	max_levels = plantation_cap
 	startup_ramp_target = rural_startup_ramp_target
 	
 	employment_size = plantation_employment
@@ -51,10 +50,8 @@ REPLACE:sugar_plantation = {
 	
 	modifier = {
 		local_sugar_output_modifier = 0.1
-		local_peasants_provisions_demand_reduction = 0.1
 		local_slave_pop_satisfaction = -0.005
 		building_enslavement_power = 0.01
-		local_sugar_output_modifier = mnt_wealth_sugar_output_per_level
 	}
 
 	construction_demand = plantation_construction
@@ -62,13 +59,12 @@ REPLACE:sugar_plantation = {
 
 # From vanilla plantation_buildings.txt
 REPLACE:cotton_plantation = {
-	ai_construct_weight = mnt_ai_weight_cotton_plantation
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	custom_tags = { mnt_wealth_nobles_estate_construction_allowed mnt_wealth_burghers_estate_construction_allowed mnt_price_expand_rgo_farming mnt_demand_plantation_construction mnt_output_cotton mnt_level_cost_rural mnt_fprod_incorporable }
 	audio_tier = 2
 	is_foreign = no
 	pop_type = slaves
-	max_levels = mnt_domestic_cotton_plantation_max_level
+	max_levels = plantation_cap
 	startup_ramp_target = rural_startup_ramp_target
 	
 	employment_size = plantation_employment
@@ -108,10 +104,8 @@ REPLACE:cotton_plantation = {
 	
 	modifier = {
 		local_cotton_output_modifier = 0.1
-		local_peasants_provisions_demand_reduction = 0.1
 		local_slave_pop_satisfaction = -0.005
 		building_enslavement_power = 0.01
-		local_cotton_output_modifier = mnt_wealth_cotton_output_per_level
 	}
 
 
@@ -120,13 +114,12 @@ REPLACE:cotton_plantation = {
 
 # From vanilla plantation_buildings.txt
 REPLACE:tobacco_plantation = {
-	ai_construct_weight = mnt_ai_weight_tobacco_plantation
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	custom_tags = { mnt_wealth_nobles_estate_construction_allowed mnt_wealth_burghers_estate_construction_allowed mnt_price_expand_rgo_farming mnt_demand_plantation_construction mnt_output_tobacco mnt_level_cost_rural mnt_fprod_incorporable }
 	audio_tier = 2
 	is_foreign = no
 	pop_type = slaves
-	max_levels = mnt_domestic_tobacco_plantation_max_level
+	max_levels = plantation_cap
 	startup_ramp_target = rural_startup_ramp_target
 	
 	employment_size = plantation_employment
@@ -166,10 +159,8 @@ REPLACE:tobacco_plantation = {
 	
 	modifier = {
 		local_tobacco_output_modifier = 0.1
-		local_peasants_provisions_demand_reduction = 0.1
 		local_slave_pop_satisfaction = -0.005
 		building_enslavement_power = 0.01
-		local_tobacco_output_modifier = mnt_wealth_tobacco_output_per_level
 	}
 
 	construction_demand = plantation_construction
@@ -177,22 +168,18 @@ REPLACE:tobacco_plantation = {
 
 # From vanilla pure_one_level_productions.txt
 REPLACE:steel_mill = {
-	ai_construct_weight = mnt_ai_weight_steel_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_steel mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_steel mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_steel_mill_max_level
+	max_levels = steel_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 
 	employment_size = mills_employment
 
 	category = basic_industry_category
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -214,20 +201,16 @@ REPLACE:steel_mill = {
 
 
 	construction_demand = mill_construction
-	modifier = {
-		local_steel_output_modifier = mnt_wealth_steel_output_per_level
-	}
 }
 
 # From vanilla production_books.txt
 REPLACE:printing_press_shop = {
-	ai_construct_weight = mnt_ai_weight_printing_press_shop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_demand_workshop_construction mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_books mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_demand_workshop_construction mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_books mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_printing_press_shop_max_level
+	max_levels = books_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -235,9 +218,6 @@ REPLACE:printing_press_shop = {
 	employment_size = workshop_employment
 	
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -263,21 +243,16 @@ REPLACE:printing_press_shop = {
 
 
 	construction_demand = workshop_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_books_output_modifier = mnt_wealth_books_output_per_level
-	}
 }
 
 # From vanilla production_books.txt
 REPLACE:printing_manufactory = {
-	ai_construct_weight = mnt_ai_weight_printing_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_books mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_books mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_printing_manufactory_max_level
+	max_levels = books_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -285,9 +260,6 @@ REPLACE:printing_manufactory = {
 	employment_size = manufactory_employment
 	
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -313,30 +285,22 @@ REPLACE:printing_manufactory = {
 
 
 	construction_demand = manufactory_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_books_output_modifier = mnt_wealth_books_output_per_level
-	}
 }
 
 # From vanilla production_cannons.txt
 REPLACE:cannons_factory = {
-	ai_construct_weight = mnt_ai_weight_cannons_factory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 6
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_cannons_factory_max_level
+	max_levels = cannons_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 
 	category = weapons_industry_category
 	employment_size = mills_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -358,24 +322,20 @@ REPLACE:cannons_factory = {
 		mnt_gun_factory_maintenance
 	}
 
-	custom_tags = { mnt_urban_only lategame_manufactory mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_cannons mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { lategame_manufactory mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_cannons mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = mill_construction
 
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_cannons_output_modifier = mnt_wealth_cannons_output_per_level
-	}
 }
 
 # From vanilla production_cloth.txt
 REPLACE:cloth_guild = {
-	ai_construct_weight = mnt_ai_weight_cloth_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_cloth_guild_max_level
+	max_levels = cloth_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -413,19 +373,16 @@ REPLACE:cloth_guild = {
 	
 	custom_tags = { guild mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_cloth mnt_level_cost_production mnt_fprod_incorporable }
 	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_cloth_output_modifier = mnt_wealth_cloth_output_per_level
 	}
 }
 
 # From vanilla production_cloth.txt
 REPLACE:cloth_manufactory = {
-	ai_construct_weight = mnt_ai_weight_cloth_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_cloth_manufactory_max_level
+	max_levels = cloth_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -463,20 +420,15 @@ REPLACE:cloth_manufactory = {
 
 	custom_tags = { midgame_manufactory mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_cloth mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_cloth_output_modifier = mnt_wealth_cloth_output_per_level
-	}
 }
 
 # From vanilla production_cloth.txt
 REPLACE:cloth_workshop = {
-	ai_construct_weight = mnt_ai_weight_cloth_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_cloth_workshop_max_level
+	max_levels = cloth_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -515,20 +467,17 @@ REPLACE:cloth_workshop = {
 	
 	custom_tags = { workshop mnt_demand_workshop_construction mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_cloth mnt_level_cost_production mnt_fprod_incorporable }
 	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_cloth_output_modifier = mnt_wealth_cloth_output_per_level
 	}
 }
 
 # From vanilla production_cloth.txt
 REPLACE:textile_mill = {
-	ai_construct_weight = mnt_ai_weight_textile_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_textile_mill_max_level
+	max_levels = cloth_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -569,19 +518,15 @@ REPLACE:textile_mill = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_cloth_output_modifier = mnt_wealth_cloth_output_per_level
-	}
 }
 
 # From vanilla production_dyes.txt
 REPLACE:dyes_guild = {
-	ai_construct_weight = mnt_ai_weight_dyes_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_dyes mnt_level_cost_production mnt_fprod_incorporable }
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_dyes_guild_max_level
+	max_levels = dyes_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = basic_industry_category
@@ -615,22 +560,17 @@ REPLACE:dyes_guild = {
 
 	construction_demand = guild_construction
 
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_dyes_output_modifier = mnt_wealth_dyes_output_per_level
-	}
 }
 
 # From vanilla production_dyes.txt
 REPLACE:dyes_mill = {
-	ai_construct_weight = mnt_ai_weight_dyes_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_urban_only mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_manufactory_construction mnt_output_dyes mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_dyes_mill_max_level
+	max_levels = dyes_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = basic_industry_category
@@ -667,20 +607,16 @@ REPLACE:dyes_mill = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_dyes_output_modifier = mnt_wealth_dyes_output_per_level
-	}
 }
 
 # From vanilla production_dyes.txt
 REPLACE:dyes_workshop = {
-	ai_construct_weight = mnt_ai_weight_dyes_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_demand_workshop_construction mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_dyes mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_dyes_workshop_max_level
+	max_levels = dyes_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 	
 	category = basic_industry_category
@@ -714,21 +650,16 @@ REPLACE:dyes_workshop = {
 
 	construction_demand = workshop_construction
 
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_dyes_output_modifier = mnt_wealth_dyes_output_per_level
-	}
 }
 
 # From vanilla production_dyes.txt
 REPLACE:dyesworks = {
-	ai_construct_weight = mnt_ai_weight_dyesworks
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_dyes mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_dyesworks_max_level
+	max_levels = dyes_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = basic_industry_category
@@ -761,28 +692,20 @@ REPLACE:dyesworks = {
 	obsolete = dyes_workshop
 
 	construction_demand = manufactory_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_dyes_output_modifier = mnt_wealth_dyes_output_per_level
-	}
 }
 
 # From vanilla production_fine_cloth.txt
 REPLACE:fine_cloth_guild = {
-	ai_construct_weight = mnt_ai_weight_fine_cloth_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_fine_cloth_guild_max_level
+	max_levels = fine_cloth_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 
 	category = consumer_goods_category
 
 	employment_size = guild_employment
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -814,23 +737,18 @@ REPLACE:fine_cloth_guild = {
 		mnt_spanish_cloth_maintenance
 	}
 
-	custom_tags = { mnt_urban_only guild mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_fine_cloth mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { guild mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_fine_cloth mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
 
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_fine_cloth_output_modifier = mnt_wealth_fine_cloth_output_per_level
-	}
 }
 
 # From vanilla production_fine_cloth.txt
 REPLACE:fine_cloth_manufactory = {
-	ai_construct_weight = mnt_ai_weight_fine_cloth_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_fine_cloth_manufactory_max_level
+	max_levels = fine_cloth_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 
 	category = consumer_goods_category
@@ -838,9 +756,6 @@ REPLACE:fine_cloth_manufactory = {
 	employment_size = manufactory_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -869,32 +784,24 @@ REPLACE:fine_cloth_manufactory = {
 		mnt_fine_cloth_manufactory_maintenance
 	}
 
-	custom_tags = { mnt_urban_only midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_fine_cloth mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_fine_cloth mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_fine_cloth_output_modifier = mnt_wealth_fine_cloth_output_per_level
-	}
 }
 
 # From vanilla production_fine_cloth.txt
 REPLACE:fine_cloth_mill = {
-	ai_construct_weight = mnt_ai_weight_fine_cloth_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_fine_cloth_mill_max_level
+	max_levels = fine_cloth_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 
 	category = consumer_goods_category
 	employment_size = mills_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -918,34 +825,27 @@ REPLACE:fine_cloth_mill = {
 		mnt_silk_cloth_mill_maintenance
 	}
 	
-	custom_tags = { mnt_urban_only lategame_manufactory mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_fine_cloth mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { lategame_manufactory mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_fine_cloth mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = mill_construction
 
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_fine_cloth_output_modifier = mnt_wealth_fine_cloth_output_per_level
-	}
 }
 
 # From vanilla production_fine_cloth.txt
 REPLACE:fine_cloth_workshop = {
-	ai_construct_weight = mnt_ai_weight_fine_cloth_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_fine_cloth_workshop_max_level
+	max_levels = fine_cloth_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 
 	category = consumer_goods_category
 
 	employment_size = workshop_employment
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -979,33 +879,25 @@ REPLACE:fine_cloth_workshop = {
 	
 	obsolete = fine_cloth_guild
 
-	custom_tags = { mnt_urban_only workshop mnt_demand_workshop_construction mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_fine_cloth mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { workshop mnt_demand_workshop_construction mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_fine_cloth mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = workshop_construction
 
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_fine_cloth_output_modifier = mnt_wealth_fine_cloth_output_per_level
-	}
 }
 
 # From vanilla production_firearms.txt
 REPLACE:firearms_factory = {
-	ai_construct_weight = mnt_ai_weight_firearms_factory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 6
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_firearms_factory_max_level
+	max_levels = firearms_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = weapons_industry_category
 	employment_size = mills_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1027,25 +919,21 @@ REPLACE:firearms_factory = {
 		mnt_firearms_factory_maintenance
 	}
 
-	custom_tags = { mnt_urban_only lategame_manufactory mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { lategame_manufactory mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = mill_construction
 
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_firearms_output_modifier = mnt_wealth_firearms_output_per_level
-	}
 }
 
 # From vanilla production_firearms.txt
 REPLACE:firearms_manufactory = {
-	ai_construct_weight = mnt_ai_weight_firearms_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_firearms_manufactory_max_level #Mass Production
+	max_levels = firearms_manufactory_max_level #Mass Production
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -1053,9 +941,6 @@ REPLACE:firearms_manufactory = {
 	employment_size = manufactory_employment
 	
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1077,23 +962,18 @@ REPLACE:firearms_manufactory = {
 		mnt_firearms_manufactory_maintenance
 	}
 
-	custom_tags = { mnt_urban_only midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_firearms mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = manufactory_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_firearms_output_modifier = mnt_wealth_firearms_output_per_level
-	}
 }
 
 # From vanilla production_furniture.txt
 REPLACE:furniture_guild = {
-	ai_construct_weight = mnt_ai_weight_furniture_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_furniture mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_furniture mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 1
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_furniture_guild_max_level
+	max_levels = furniture_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 
 	
@@ -1101,9 +981,6 @@ REPLACE:furniture_guild = {
 	
 	employment_size = guild_employment
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1123,21 +1000,16 @@ REPLACE:furniture_guild = {
 		mnt_furniture_maintenance
 	}
 	construction_demand = guild_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_furniture_output_modifier = mnt_wealth_furniture_output_per_level
-	}
 }
 
 # From vanilla production_furniture.txt
 REPLACE:furniture_manufactory = {
-	ai_construct_weight = mnt_ai_weight_furniture_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_furniture mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_furniture mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_furniture_manufactory_max_level
+	max_levels = furniture_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -1145,9 +1017,6 @@ REPLACE:furniture_manufactory = {
 	employment_size = manufactory_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1171,31 +1040,23 @@ REPLACE:furniture_manufactory = {
 
 	construction_demand = manufactory_construction
 	
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_furniture_output_modifier = mnt_wealth_furniture_output_per_level
-	}
 }
 
 # From vanilla production_furniture.txt
 REPLACE:furniture_mill = {
-	ai_construct_weight = mnt_ai_weight_furniture_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_furniture mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_furniture mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_furniture_mill_max_level
+	max_levels = furniture_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = consumer_goods_category
 	employment_size = mills_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1222,20 +1083,16 @@ REPLACE:furniture_mill = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_furniture_output_modifier = mnt_wealth_furniture_output_per_level
-	}
 }
 
 # From vanilla production_furniture.txt
 REPLACE:furniture_workshop = {
-	ai_construct_weight = mnt_ai_weight_furniture_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_demand_workshop_construction mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_furniture mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_demand_workshop_construction mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_furniture mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_furniture_workshop_max_level
+	max_levels = furniture_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 
 	
@@ -1243,9 +1100,6 @@ REPLACE:furniture_workshop = {
 	
 	employment_size = workshop_employment
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1268,19 +1122,14 @@ REPLACE:furniture_workshop = {
 	obsolete = furniture_guild
 	
 	construction_demand = workshop_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_furniture_output_modifier = mnt_wealth_furniture_output_per_level
-	}
 }
 
 # From vanilla production_lacquerware.txt
 REPLACE:lacquerware_guild = {
-	ai_construct_weight = mnt_ai_weight_lacquerware_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_lacquerware_guild_max_level
+	max_levels = lacquerware_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -1288,9 +1137,6 @@ REPLACE:lacquerware_guild = {
 	employment_size = guild_employment
 	
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1311,31 +1157,23 @@ REPLACE:lacquerware_guild = {
 		mnt_lacquerware_shop_maintenance
 	}
 
-	custom_tags = { mnt_urban_only guild mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_lacquerware mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { guild mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_lacquerware mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_lacquerware_output_modifier = mnt_wealth_lacquerware_output_per_level
-	}
 }
 
 # From vanilla production_lacquerware.txt
 REPLACE:lacquerware_manufactory = {
-	ai_construct_weight = mnt_ai_weight_lacquerware_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_lacquerware_manufactory_max_level
+	max_levels = lacquerware_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = consumer_goods_category
 	
 	employment_size = manufactory_employment
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1355,21 +1193,16 @@ REPLACE:lacquerware_manufactory = {
 		mnt_lacquerware_manufactory_maintenance
 	}
 
-	custom_tags = { mnt_urban_only midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_lacquerware mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_lacquerware mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = manufactory_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_lacquerware_output_modifier = mnt_wealth_lacquerware_output_per_level
-	}
 }
 
 # From vanilla production_naval_supplies.txt
 REPLACE:naval_supplies_guild = {
-	ai_construct_weight = mnt_ai_weight_naval_supplies_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_naval_supplies_guild_max_level
+	max_levels = naval_supplies_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -1401,20 +1234,15 @@ REPLACE:naval_supplies_guild = {
 
 	custom_tags = { guild mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_naval_supplies mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_naval_supplies_output_modifier = mnt_wealth_naval_supplies_output_per_level
-	}
 }
 
 # From vanilla production_naval_supplies.txt
 REPLACE:naval_supplies_manufactory = {
-	ai_construct_weight = mnt_ai_weight_naval_supplies_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_naval_supplies_manufactory_max_level
+	max_levels = naval_supplies_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -1449,21 +1277,16 @@ REPLACE:naval_supplies_manufactory = {
 
 	custom_tags = { midgame_manufactory mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_naval_supplies mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = manufactory_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_naval_supplies_output_modifier = mnt_wealth_naval_supplies_output_per_level
-	}
 }
 
 # From vanilla production_naval_supplies.txt
 REPLACE:naval_supplies_mill = {
-	ai_construct_weight = mnt_ai_weight_naval_supplies_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_naval_supplies_mill_max_level
+	max_levels = naval_supplies_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -1502,19 +1325,15 @@ REPLACE:naval_supplies_mill = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_naval_supplies_output_modifier = mnt_wealth_naval_supplies_output_per_level
-	}
 }
 
 # From vanilla production_naval_supplies.txt
 REPLACE:naval_supplies_workshop = {
-	ai_construct_weight = mnt_ai_weight_naval_supplies_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_naval_supplies_workshop_max_level
+	max_levels = naval_supplies_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 	
 	category = weapons_industry_category
@@ -1548,19 +1367,14 @@ REPLACE:naval_supplies_workshop = {
 
 	custom_tags = { workshop mnt_demand_workshop_construction mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_naval_supplies mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = workshop_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_naval_supplies_output_modifier = mnt_wealth_naval_supplies_output_per_level
-	}
 }
 
 # From vanilla production_paper.txt
 REPLACE:paper_guild = {
-	ai_construct_weight = mnt_ai_weight_paper_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_paper_guild_max_level
+	max_levels = paper_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = basic_industry_category
@@ -1568,9 +1382,6 @@ REPLACE:paper_guild = {
 	employment_size = guild_employment
 	
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1594,22 +1405,17 @@ REPLACE:paper_guild = {
 		mnt_paper_guild_cloth_maintenance
 	}
 
-	custom_tags = { mnt_urban_only guild mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_paper mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { guild mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_paper mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_paper_output_modifier = mnt_wealth_paper_output_per_level
-	}
 }
 
 # From vanilla production_paper.txt
 REPLACE:paper_manufactory = {
-	ai_construct_weight = mnt_ai_weight_paper_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_paper_manufactory_max_level
+	max_levels = paper_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = basic_industry_category
@@ -1617,9 +1423,6 @@ REPLACE:paper_manufactory = {
 	employment_size = manufactory_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1641,23 +1444,18 @@ REPLACE:paper_manufactory = {
 	
 	obsolete = paper_workshop
 
-	custom_tags = { mnt_urban_only midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_paper mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_paper mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = manufactory_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_paper_output_modifier = mnt_wealth_paper_output_per_level
-	}
 }
 
 # From vanilla production_paper.txt
 REPLACE:paper_mill = {
-	ai_construct_weight = mnt_ai_weight_paper_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_paper_mill_max_level
+	max_levels = paper_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = basic_industry_category
@@ -1665,9 +1463,6 @@ REPLACE:paper_mill = {
 	employment_size = mills_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1692,25 +1487,21 @@ REPLACE:paper_mill = {
 	obsolete = paper_manufactory
 
 
-	custom_tags = { mnt_urban_only lategame_manufactory mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_paper mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { lategame_manufactory mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_paper mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = mill_construction
 
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_paper_output_modifier = mnt_wealth_paper_output_per_level
-	}
 }
 
 # From vanilla production_paper.txt
 REPLACE:paper_workshop = {
-	ai_construct_weight = mnt_ai_weight_paper_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_paper_workshop_max_level
+	max_levels = paper_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 	
 	category = basic_industry_category
@@ -1718,9 +1509,6 @@ REPLACE:paper_workshop = {
 	employment_size = workshop_employment
 	
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1744,22 +1532,17 @@ REPLACE:paper_workshop = {
 	
 	obsolete = paper_guild
 
-	custom_tags = { mnt_urban_only workshop mnt_demand_workshop_construction mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_paper mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { workshop mnt_demand_workshop_construction mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_paper mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = workshop_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_paper_output_modifier = mnt_wealth_paper_output_per_level
-	}
 }
 
 # From vanilla pure_one_level_productions.txt
 REPLACE:perfumery = {
-	ai_construct_weight = mnt_ai_weight_perfumery
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_perfumery_max_level
+	max_levels = incense_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 
 	category = consumer_goods_category
@@ -1793,19 +1576,14 @@ REPLACE:perfumery = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_incense_output_modifier = mnt_wealth_incense_output_per_level
-	}
 }
 
 # From vanilla production_porcelain.txt
 REPLACE:porcelain_guild = {
-	ai_construct_weight = mnt_ai_weight_porcelain_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_porcelain_guild_max_level
+	max_levels = porcelain_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -1813,9 +1591,6 @@ REPLACE:porcelain_guild = {
 	employment_size = guild_employment
 	
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1835,31 +1610,23 @@ REPLACE:porcelain_guild = {
 		mnt_porcelain_guild_maintenance
 	}
 
-	custom_tags = { mnt_urban_only guild mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_porcelain mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { guild mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_porcelain mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = guild_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_porcelain_output_modifier = mnt_wealth_porcelain_output_per_level
-	}
 }
 
 # From vanilla production_porcelain.txt
 REPLACE:porcelain_manufactory = {
-	ai_construct_weight = mnt_ai_weight_porcelain_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_porcelain_manufactory_max_level
+	max_levels = porcelain_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = consumer_goods_category
 	employment_size = manufactory_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -1881,22 +1648,17 @@ REPLACE:porcelain_manufactory = {
 	
 	obsolete = porcelain_guild
 
-	custom_tags = { mnt_urban_only midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_porcelain mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { midgame_manufactory mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_porcelain mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = manufactory_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_porcelain_output_modifier = mnt_wealth_porcelain_output_per_level
-	}
 }
 
 # From vanilla production_pottery.txt
 REPLACE:pottery_guild = {
-	ai_construct_weight = mnt_ai_weight_pottery_guild
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_pottery mnt_level_cost_production mnt_fprod_incorporable }
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_pottery_guild_max_level
+	max_levels = pottery_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 
 	
@@ -1925,21 +1687,16 @@ REPLACE:pottery_guild = {
 		mnt_pottery_maintenance
 	}
 	construction_demand = guild_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_pottery_output_modifier = mnt_wealth_pottery_output_per_level
-	}
 }
 
 # From vanilla production_pottery.txt
 REPLACE:pottery_manufactory = {
-	ai_construct_weight = mnt_ai_weight_pottery_manufactory
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_pottery mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_pottery_manufactory_max_level
+	max_levels = pottery_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = basic_industry_category
@@ -1975,22 +1732,17 @@ REPLACE:pottery_manufactory = {
 
 	construction_demand = manufactory_construction
 	
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_pottery_output_modifier = mnt_wealth_pottery_output_per_level
-	}
 }
 
 # From vanilla production_pottery.txt
 REPLACE:pottery_mill = {
-	ai_construct_weight = mnt_ai_weight_pottery_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_urban_only mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_pottery mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_pottery_mill_max_level
+	max_levels = pottery_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -2026,20 +1778,16 @@ REPLACE:pottery_mill = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_pottery_output_modifier = mnt_wealth_pottery_output_per_level
-	}
 }
 
 # From vanilla production_pottery.txt
 REPLACE:pottery_workshop = {
-	ai_construct_weight = mnt_ai_weight_pottery_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	custom_tags = { mnt_demand_workshop_construction mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_pottery mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_pottery_workshop_max_level
+	max_levels = pottery_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 
 	
@@ -2071,22 +1819,17 @@ REPLACE:pottery_workshop = {
 		mnt_pottery_w_maintenance
 	}
 	construction_demand = workshop_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_pottery_output_modifier = mnt_wealth_pottery_output_per_level
-	}
 }
 
 # From vanilla production_books.txt
 REPLACE:printing_mill = {
-	ai_construct_weight = mnt_ai_weight_printing_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_books mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_demand_mill_construction mnt_output_books mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_printing_mill_max_level
+	max_levels = books_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -2094,9 +1837,6 @@ REPLACE:printing_mill = {
 	employment_size = mills_employment
 	
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -2126,20 +1866,16 @@ REPLACE:printing_mill = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_books_output_modifier = mnt_wealth_books_output_per_level
-	}
 }
 
 # From vanilla production_books.txt
 REPLACE:scriptorium = {
-	ai_construct_weight = mnt_ai_weight_scriptorium
 	increase_per_level_cost = mnt_production_increase_per_level_cost
-	custom_tags = { mnt_urban_only mnt_wealth_clergy_estate_construction_allowed mnt_employs_clergy mnt_output_books mnt_level_cost_production mnt_fprod_incorporable }
+	custom_tags = { mnt_wealth_clergy_estate_construction_allowed mnt_employs_clergy mnt_output_books mnt_level_cost_production mnt_fprod_incorporable }
 	audio_tier = 1
 	is_foreign = no
 	pop_type = clergy
-	max_levels = mnt_domestic_scriptorium_max_level
+	max_levels = books_guild_max_level
 	startup_ramp_target = guild_startup_ramp_target
 	
 	category = consumer_goods_category
@@ -2147,9 +1883,6 @@ REPLACE:scriptorium = {
 	employment_size = religious_building_employment
 
 	
-	location_potential = { hidden_trigger = { is_city = yes } }
-
-	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
@@ -2172,20 +1905,16 @@ REPLACE:scriptorium = {
 
 	construction_demand = guild_construction
 
-	modifier = {
-		local_books_output_modifier = mnt_wealth_books_output_per_level
-	}
 }
 
 # From vanilla production_saltpeter.txt
 REPLACE:putrefaction_mill = {
-	ai_construct_weight = mnt_ai_weight_putrefaction_mill
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 5
 	is_foreign = no
 	pop_type = laborers
 	is_mill = yes
-	max_levels = mnt_domestic_putrefaction_mill_max_level
+	max_levels = saltpeter_mills_max_level
 	startup_ramp_target = mills_startup_ramp_target
 
 	category = basic_industry_category
@@ -2223,19 +1952,15 @@ REPLACE:putrefaction_mill = {
 	raw_modifier = {
 		local_burghers_desired_pop = 0.05
 	}
-	modifier = {
-		local_saltpeter_output_modifier = mnt_wealth_saltpeter_output_per_level
-	}
 }
 
 # From vanilla production_saltpeter.txt
 REPLACE:putrefaction_works = {
-	ai_construct_weight = mnt_ai_weight_putrefaction_works
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_putrefaction_works_max_level
+	max_levels = saltpeter_manufactory_max_level
 	startup_ramp_target = manufactory_startup_ramp_target
 	
 	category = basic_industry_category
@@ -2269,20 +1994,15 @@ REPLACE:putrefaction_works = {
 
 	custom_tags = { midgame_manufactory mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_manufactory_construction mnt_output_saltpeter mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = manufactory_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_saltpeter_output_modifier = mnt_wealth_saltpeter_output_per_level
-	}
 }
 
 # From vanilla production_saltpeter.txt
 REPLACE:saltpeter_workshop = {
-	ai_construct_weight = mnt_ai_weight_saltpeter_workshop
 	increase_per_level_cost = mnt_production_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
-	max_levels = mnt_domestic_saltpeter_workshop_max_level
+	max_levels = saltpeter_workshop_max_level
 	startup_ramp_target = workshop_startup_ramp_target
 	
 	category = basic_industry_category
@@ -2319,9 +2039,5 @@ REPLACE:saltpeter_workshop = {
 
 	custom_tags = { workshop mnt_demand_workshop_construction mnt_urban_only mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_output_saltpeter mnt_level_cost_production mnt_fprod_incorporable }
 	construction_demand = workshop_construction
-	modifier = {
-		local_burghers_estate_power = mnt_production_burghers_estate_power
-		local_saltpeter_output_modifier = mnt_wealth_saltpeter_output_per_level
-	}
 }
 

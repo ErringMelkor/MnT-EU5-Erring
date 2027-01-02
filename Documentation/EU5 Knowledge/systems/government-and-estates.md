@@ -143,19 +143,13 @@ Related: [Estate spending (engine, 1.4.9)](#estate-spending-engine-149), [Estate
 
 - Wealth share (vanilla text, 1.4.9): the location's wealth goes to each estate by its pops times the estate's `tax_per_pop`. Peasant enfranchisement sets the part of the peasant estate's share that it keeps. The nobles get the rest. Enfranchisement does not touch political power.
   - Checked against the MnT save run5_1837 (2026-12-03): the save's `estate_possible_tax` split matches pops x `tax_per_pop` (clergy: median ratio 1.000, 90% of locations within 2%). Local estate power does not change the tax split.
-- Local estate power (`local_estate_power`, read from the exe 1.4.9, same code in 1.4.10, checked in a live 1.4.10 game, 2026-12-17): raw power x (1 + `base_<estate>_estate_power_modifier`) x (1 + local part + country part). Each product is cut to five decimals and cannot go below 0.
-  - Raw power is the sum over the estate's pops of pop size times the pop type's `power_per_pop`. The engine keeps it per location and estate, but no trigger reads it.
-  - The local part is `local_<estate>_estate_power`.
-  - The country part is the same in every location of the country: `global_<estate>_estate_power`, plus the terms for estate wealth, culture status, religious tolerance, unit commands and cabinet seats. Script cannot read this sum.
-- Relative estate power (`local_relative_estate_power`): the estate's local estate power divided by the sum of it over all estate types in the location.
-  - The engine caches the local and country parts and does not refresh them when a modifier changes. So `modifier:local_<estate>_estate_power` can differ from the value inside `local_estate_power`.
-- Do not calculate raw power back from `local_estate_power`. Tested in 1,509 locations: at game start the result was right to about 0.00001, apart from three locations with a stale cache. After 35 days it was wrong by up to 32% for the nobles and 232% for the peasants, because of the cache. Count raw power from `num_pop_type` or from the pops.
+- Relative estate power (`local_relative_estate_power`): pops times the pop type's `power_per_pop`, times (1 + local estate power + global estate power), as a share of the total power of all non-crown estates in the location. (The user, 2026-12-03.)
 - MnT splits its location wealth pool by relative estate power, then moves power between the nobles and the peasants and dhimmi by enfranchisement (`mnt_wealth_cache_apply_enfranchisement`).
 
 ## Unrest (exe trace, 1.4.9, 2026-11-28)
 
 Keywords: unrest, satisfaction, rebellion, exe trace
-Related: [Estate spending (engine, 1.4.9)](#estate-spending-engine-149), [Estate buildings](#estate-buildings), [Estate shares in a location](#estate-shares-in-a-location), [Estates](#estates), [More Estate Facts](#more-estate-facts), [Separatism (exe trace, 1.4.9, 2026-12-21)](#separatism-exe-trace-149-2026-12-21), [pop_types power_per_pop Takes Only a Number](pops.md#pop_types-power_per_pop-takes-only-a-number)
+Related: [Estate spending (engine, 1.4.9)](#estate-spending-engine-149), [Estate buildings](#estate-buildings), [Estate shares in a location](#estate-shares-in-a-location), [Estates](#estates), [More Estate Facts](#more-estate-facts), [pop_types power_per_pop Takes Only a Number](pops.md#pop_types-power_per_pop-takes-only-a-number)
 
 - Unrest is not a stored value. `local_unrest` and `local_<estate>_estate_unrest` are plain modifiers with no cap, floor or decay.
 - The engine subtracts unrest one for one from pop target satisfaction. 0.05 unrest gives -5 points. Negative unrest raises satisfaction.
@@ -167,22 +161,6 @@ Related: [Estate spending (engine, 1.4.9)](#estate-spending-engine-149), [Estate
 - No engine code reads unrest for control, tax, production, migration or estate power. Its only effects go through satisfaction, fort loyalty on rebel spawn, and the AI.
 - An unrest of u equals a goods access loss of 2u in the lack-of-goods penalty (-0.5 x (1 - access)).
 
-## Separatism (exe trace, 1.4.9, 2026-12-21)
-
-Keywords: separatism, local_separatism, global_separatism, satisfaction, integration, cores, location rank
-Related: [Unrest (exe trace, 1.4.9, 2026-11-28)](#unrest-exe-trace-149-2026-11-28)
-
-- Separatism is not a stored value. The engine adds `local_separatism` and `global_separatism` into one total.
-- The engine subtracts the total one for one from pop target satisfaction, like unrest. 0.25 separatism gives -25 points.
-- The engine floors the total at 0. Negative separatism cancels positive separatism but never raises satisfaction.
-- Separatism hits only pops whose culture is not the owner's primary culture. Accepted and tolerated culture pops still take it.
-- Separatism applies only when at least one country holds a core on the location. With no cores there, the modifier does nothing.
-- Separatism does not apply when the owner's integration level for the location is core.
-- The magnitude comes only from modifiers. In vanilla the main sources are `integration_conquered` (0.5) and `integration_integrated` (0.1).
-- A town or city cannot be downgraded in rank while the separatism total is above 0, unless the owner's integration level there is core. This check ignores pop culture and cores.
-- No engine code reads separatism for control, rebels, fort loyalty or the AI. The rebel tooltip lists it only as a satisfaction cause.
-- Compared with unrest: unrest hits every pop, needs no cores, can go negative to raise satisfaction, and also feeds fort loyalty and the AI.
-
 ## Estates
 
 Keywords: estates, iterators, estate power
@@ -190,7 +168,7 @@ Related: [Estate spending (engine, 1.4.9)](#estate-spending-engine-149), [Estate
 
 `every_active_estate` is scopeless and iterates every estate in the game. `every_estate` is country-scoped. Inside `every_active_estate` the link `estate_type = { ... }` is invalid and the block silently does nothing; compare or save the estate through the country's `every_estate` instead, or key on the estate type scopes directly.
 
-`local_relative_estate_power(<estate_type>)` reads zero for every estate in a location on the tick it changes owner, and for a few hundred locations it reads zero all the time. When the total is above zero, the values across a location's estates sum to one, apart from rounding (read from the exe, 2026-12-17; an earlier note said they do not). Anything that uses these as weights must scale them to add up to one itself and fall back to something else when they are all zero.
+`local_relative_estate_power(<estate_type>)` reads zero for every estate in a location on the tick it changes owner, and for a few hundred locations it reads zero all the time. The values across a location's estates do not sum to one. Anything that uses these as weights must scale them to add up to one itself and fall back to something else when they are all zero.
 
 ## More Estate Facts
 
@@ -205,7 +183,6 @@ Related: [Estate spending (engine, 1.4.9)](#estate-spending-engine-149), [Estate
 - Estate privileges take an undocumented `ai_weight`, a script value that vanilla `dhimmi_estate.txt` uses *(user)*. A negative value stops the AI from granting the privilege, but it never makes the AI revoke one it already has. For revocation, use the AI-only modifier `revoke_privileges_importance_modifier`.
 - `every_estate` > `every_building_owned_by_estate` gives the buildings an estate owns. The engine tracks estate ownership itself, so a mod needs no map of its own for it.
 - Complacency is a 0 to 100 engine value (`add_complacency`, `set_complacency`). `complacency_percentage` reads it as a fraction: vanilla `decline_of_empire` starts at `complacency_percentage >= 0.75`.
-- Static modifier `relative_subject_power` (exe trace, 1.4.9, same code in 1.4.10, not checked in a live game): the engine scales the block by the sum over subjects of economical base × -`strength_vs_overlord` of the subject type, divided by the overlord's economical base, capped at 1. A type without `strength_vs_overlord` uses `NDiplomacy.SUBJECTS_STRENGTH_SCALE` (-2). At -1, subjects worth 100% of the overlord's base give the full modifier. A country with no subjects gets 0. An overlord with subjects and a base of 0 or less gets 1.
 
 ## Government reform phase-in (tested 1.4.9, 2026-12-12)
 

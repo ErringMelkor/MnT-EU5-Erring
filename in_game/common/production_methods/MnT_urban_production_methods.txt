@@ -1,7 +1,6 @@
 ﻿# Urban production methods. The domestic REPLACE buildings and their foreign copies list these by name.
 # A building can list another building's inline methods only if that building is not a REPLACE block.
 
-# A building that employs slaves and buys slaves_goods uses 1/12 (0.08333) a month for each 1,000 slaves it employs.
 # sugar_plantation
 mnt_sugar_plantation_maintenance = {
 	icon_type = building_type
@@ -9,8 +8,7 @@ mnt_sugar_plantation_maintenance = {
 	produced = sugar
 	output = 1
 
-	slaves_goods = 0.08333 # 1/12 for 1,000 slaves
-	provisions = 0.1 # Food for the slaves, the same as the building's local_peasants_provisions_demand_reduction
+	slaves_goods = 0.25
 	leather = 0.05
 	tools = 0.05
 	lumber = 0.05
@@ -25,8 +23,7 @@ mnt_cotton_plantation_maintenance = {
 	produced = cotton
 	output = 1
 
-	slaves_goods = 0.08333 # 1/12 for 1,000 slaves
-	provisions = 0.1 # Food for the slaves, the same as the building's local_peasants_provisions_demand_reduction
+	slaves_goods = 0.25
 	leather = 0.05
 	tools = 0.05
 	lumber = 0.05
@@ -41,8 +38,7 @@ mnt_tobacco_plantation_maintenance = {
 	produced = tobacco
 	output = 1
 
-	slaves_goods = 0.08333 # 1/12 for 1,000 slaves
-	provisions = 0.1 # Food for the slaves, the same as the building's local_peasants_provisions_demand_reduction
+	slaves_goods = 0.25
 	leather = 0.05
 	tools = 0.05
 	lumber = 0.05
@@ -1482,12 +1478,12 @@ mnt_glass_guild_maintenance = {
 	icon_type = goods
 	icon = glass
 	lumber = 0.1674
-	sand = 0.75
+	sand = 0.8365
 	tools = 0.3182
 	produced = glass
-	output = 0.78
+	output = 0.75
 
-	debug_max_profit = 0.30
+	debug_max_profit = guild_profit_margin
 	category = guild_input
 }
 
@@ -1495,14 +1491,14 @@ mnt_metal_glass_guild_maintenance = {
 	icon_type = goods
 	icon = alum
 	lumber = 0.2788
-	sand = 0.8
+	sand = 0.9011
 	tools = 0.3694
 	alum = 0.0364
 	lead = 0.0718
 	produced = glass
-	output = 1.05
+	output = 1
 	
-	debug_max_profit = 0.31
+	debug_max_profit = guild_profit_margin		#ok, with better, as it requires more.
 
 	category = guild_input
 }
@@ -1512,14 +1508,14 @@ mnt_metal_glass_workshop_maintenance = {
 	icon_type = building_type
 	icon = glass_workshop
 	lumber = 0.3006
-	sand = 0.85
+	sand = 0.9394
 	tools = 0.3851
 	alum = 0.0377
 	lead = 0.0846
 	produced = glass
-	output = 1.15
+	output = 1.1
 	
-	debug_max_profit = 0.35
+	debug_max_profit = workshop_profit_margin
 
 	category = workshop_input
 }
@@ -1529,16 +1525,16 @@ mnt_glassworks_maintenance = {
 	icon_type = building_type
 	icon = glassworks
 	lumber = 0.3485
-	sand = 1.65
+	sand = 1.8354
 	stone = 0.165
 	tools = 0.5228
 	coal = 0.3485
 	alum = 0.0372
 
 	produced = glass
-	output = 2.1
+	output = 2
 	
-	debug_max_profit = 0.42
+	debug_max_profit = manufactory_profit_margin
 	
 	category = workshop_input
 }
@@ -1548,16 +1544,16 @@ mnt_glassmill_maintenance = {
 	icon_type = building_type
 	icon = glass_mill
 	lumber = 0.4924
-	sand = 2.65
+	sand = 2.9582
 	stone = 0.2468
 	tools = 1.183
 	coal = 0.7392
 	alum = 0.1287
 
 	produced = glass
-	output = 4.15
+	output = 4
 	
-	debug_max_profit = 0.45
+	debug_max_profit = mills_profit_margin
 	
 	category = guild_input
 }

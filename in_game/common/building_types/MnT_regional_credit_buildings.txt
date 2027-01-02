@@ -1,5 +1,4 @@
 ﻿mnt_hundi_house = {
-	ai_construct_weight = mnt_ai_weight_mnt_hundi_house
 	increase_per_level_cost = mnt_credit_increase_per_level_cost
 	is_foreign = no
 	max_levels = mnt_hundi_house_max_level #M&T from 5: 5 base + floor(dev*0.04), max 9
@@ -33,13 +32,9 @@
 	construction_demand = town_building_construction
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { guild mnt_urban_only mnt_level_cost_credit }
-	modifier = {
-		local_credit_output_modifier = mnt_wealth_credit_output_per_level
-	}
 }
 
 mnt_hawala_brokers = {
-	ai_construct_weight = mnt_ai_weight_mnt_hawala_brokers
 	increase_per_level_cost = mnt_credit_increase_per_level_cost
 	is_foreign = no
 	max_levels = mnt_hawala_brokers_max_level #M&T from 4: 4 base + floor(dev*0.04), max 8
@@ -70,13 +65,9 @@ mnt_hawala_brokers = {
 	construction_demand = town_building_construction
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { guild mnt_urban_only mnt_level_cost_credit }
-	modifier = {
-		local_credit_output_modifier = mnt_wealth_credit_output_per_level
-	}
 }
 
 mnt_caravan_credit_brokers = {
-	ai_construct_weight = mnt_ai_weight_mnt_caravan_credit_brokers
 	increase_per_level_cost = mnt_credit_increase_per_level_cost
 	is_foreign = no
 	max_levels = mnt_caravan_credit_brokers_max_level #M&T from 4: 4 base + floor(dev*0.04), max 8
@@ -117,13 +108,9 @@ mnt_caravan_credit_brokers = {
 	construction_demand = town_building_construction
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { guild mnt_urban_only mnt_level_cost_credit }
-	modifier = {
-		local_credit_output_modifier = mnt_wealth_credit_output_per_level
-	}
 }
 
 mnt_pawnshop_guilds = {
-	ai_construct_weight = mnt_ai_weight_mnt_pawnshop_guilds
 	increase_per_level_cost = mnt_credit_increase_per_level_cost
 	is_foreign = no
 	max_levels = mnt_pawnshop_guilds_max_level #M&T from 8: 8 base + floor(dev*0.04), max 12
@@ -171,13 +158,9 @@ mnt_pawnshop_guilds = {
 	construction_demand = town_building_construction
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { guild mnt_urban_only mnt_level_cost_credit }
-	modifier = {
-		local_credit_output_modifier = mnt_wealth_credit_output_per_level
-	}
 }
 
 mnt_port_credit_brokers = {
-	ai_construct_weight = mnt_ai_weight_mnt_port_credit_brokers
 	increase_per_level_cost = mnt_credit_increase_per_level_cost
 	is_foreign = no
 	max_levels = mnt_port_credit_brokers_max_level #M&T from 6: 6 base + floor(dev*0.04), max 10
@@ -221,13 +204,9 @@ mnt_port_credit_brokers = {
 	construction_demand = town_building_construction
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { guild mnt_urban_only mnt_level_cost_credit }
-	modifier = {
-		local_credit_output_modifier = mnt_wealth_credit_output_per_level
-	}
 }
 
 mnt_mining_advance_house = {
-	ai_construct_weight = mnt_ai_weight_mnt_mining_advance_house
 	increase_per_level_cost = mnt_credit_increase_per_level_cost
 	is_foreign = no
 	max_levels = mnt_mining_advance_house_max_level #M&T from 4: 4 base + floor(dev*0.04), max 8
@@ -267,7 +246,4 @@ mnt_mining_advance_house = {
 
 	construction_demand = town_building_construction
 	custom_tags = { workshop mnt_level_cost_credit }
-	modifier = {
-		local_credit_output_modifier = mnt_wealth_credit_output_per_level
-	}
 }

@@ -1,11 +1,11 @@
-﻿# Packaging for the Provisions Export Market: the second method slot, after the recipe.
+﻿# Packaging for the provisions converters: the second method slot, after the recipe.
 # Each method saves food that would spoil. Local prices of the packaging goods pick the method.
 
 packaging_salted = {
 	icon_type = goods
 	icon = salt
 	salt = 0.03
-	produced = packaged_provisions
+	produced = provisions
 	output = 0.11
 	category = guild_input
 }
@@ -14,7 +14,7 @@ packaging_smoked = {
 	icon_type = goods
 	icon = lumber
 	lumber = 0.07
-	produced = packaged_provisions
+	produced = provisions
 	output = 0.1
 	category = guild_input
 }
@@ -24,7 +24,7 @@ packaging_barreled = {
 	icon = lumber
 	salt = 0.02
 	lumber = 0.04
-	produced = packaged_provisions
+	produced = provisions
 	output = 0.12
 	category = guild_input
 }
@@ -34,7 +34,7 @@ packaging_earthenware = {
 	icon = pottery
 	pottery = 0.08
 	salt = 0.01
-	produced = packaged_provisions
+	produced = provisions
 	output = 0.11
 	category = guild_input
 }
@@ -43,7 +43,7 @@ packaging_flour_sacks = {
 	icon_type = goods
 	icon = cloth
 	cloth = 0.02
-	produced = packaged_provisions
+	produced = provisions
 	output = 0.08
 	category = guild_input
 }
@@ -53,7 +53,7 @@ packaging_ships_biscuit = {
 	icon = lumber
 	lumber = 0.04
 	salt = 0.01
-	produced = packaged_provisions
+	produced = provisions
 	output = 0.1
 	category = guild_input
 }
@@ -64,52 +64,7 @@ packaging_glass_jars = {
 	icon = glass
 	glass = 0.04
 	salt = 0.01
-	produced = packaged_provisions
+	produced = provisions
 	output = 0.13
 	category = guild_input
-}
-
-# Vanilla upkeep of military buildings, with the food of the soldiers added: 0.15 provisions for 1,000 soldiers. The buildings
-# give the same amount in local_peasants_provisions_demand_reduction. Change both together. The other forts and the ports
-# have it in forts.txt, coastal_forts.txt and port_buildings.txt.
-REPLACE:sergeantry_maintenance = {
-	icon_type = building_type
-	icon = sergeantry
-	leather = 0.38
-	cloth = 0.076
-	paper = 0.15
-	weaponry = 0.61
-	provisions = 0.15
-	category = building_maintenance
-}
-REPLACE:city_guard_maintenance = {
-	icon_type = building_type
-	icon = city_guard
-	leather = 0.38
-	cloth = 0.076
-	paper = 0.15
-	weaponry = 0.61
-	provisions = 0.15
-	category = building_maintenance
-}
-REPLACE:soldier_building_maintenance = {
-	icon_type = building_type
-	icon = cantonments
-	firearms = 0.27
-	leather = 0.27
-	cloth = 0.05
-	paper = 0.11
-	weaponry = 0.27
-	provisions = 0.15
-	category = building_maintenance
-}
-REPLACE:city_walls_maintenance = {
-	icon_type = building_type
-	icon = city_walls
-	stone = 0.1
-	tools = 0.05
-	weaponry = 0.1
-	tar = 0.025
-	provisions = 0.075
-	category = building_maintenance
 }
