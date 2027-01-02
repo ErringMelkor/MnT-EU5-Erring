@@ -1,5 +1,4 @@
 ﻿temple = {
-	ai_construct_weight = mnt_ai_weight_temple
 	audio_tier = 1
 	is_foreign = no
 	max_levels = 1
@@ -53,7 +52,7 @@ construction_center = {
 	megalopolis = yes
 
 	
-	increase_per_level_cost = 0
+	increase_per_level_cost = 0.5
 
 	build_time = government_build_time
 
@@ -116,7 +115,6 @@ construction_center = {
 }
 
 counting_house = {
-	ai_construct_weight = mnt_ai_weight_counting_house
 	audio_tier = 1
 	is_foreign = no
 	max_levels = 1
@@ -164,7 +162,6 @@ counting_house = {
 }
 
 granary = {
-	ai_construct_weight = mnt_ai_weight_granary
 	custom_tags = { mnt_level_cost_civic }
 	increase_per_level_cost = mnt_civic_increase_per_level_cost
 	audio_tier = 2
@@ -210,7 +207,6 @@ granary = {
 }
 
 fortress_granary = { #https://en.wikipedia.org/wiki/Agadir_(granary)
-	ai_construct_weight = mnt_ai_weight_fortress_granary
 	audio_tier = 2
 	is_special = yes
 	is_foreign = no
@@ -375,7 +371,6 @@ grain_house = {
 }
 
 wharf = {
-	ai_construct_weight = mnt_ai_weight_wharf
 	audio_tier = 2
 	is_foreign = no
 	max_levels = 1
@@ -426,7 +421,6 @@ wharf = {
 }
 
 medical_school = {
-	ai_construct_weight = mnt_ai_weight_medical_school
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
@@ -461,7 +455,6 @@ medical_school = {
 }
 
 lazaretto = {
-	ai_construct_weight = mnt_ai_weight_lazaretto
 	audio_tier = 1
 	is_foreign = no
 	pop_type = clergy
@@ -496,7 +489,6 @@ lazaretto = {
 }
 
 pest_house = {
-	ai_construct_weight = mnt_ai_weight_pest_house
 	audio_tier = 1
 	is_foreign = no
 	pop_type = peasants
@@ -553,7 +545,6 @@ pest_house = {
 }
 
 hospital = {
-	ai_construct_weight = mnt_ai_weight_hospital
 	audio_tier = 2
 	is_foreign = no
 	pop_type = clergy
@@ -592,7 +583,6 @@ hospital = {
 }
 
 slave_market = {
-	ai_construct_weight = mnt_slave_market_ai_construct_weight
 	increase_per_level_cost = mnt_trade_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
@@ -612,8 +602,17 @@ slave_market = {
 	megalopolis = yes
 
 
+	country_potential = {
+		religion ?= {
+			group != religion_group:christian
+		}
+	}
+
+
 	allow = {
-		mnt_slave_market_is_allowed_here = yes
+		scope:actor = {
+			has_slavery = yes
+		}
 	}
 
 	remove_if = {
@@ -636,6 +635,9 @@ slave_market = {
 			weaponry = 0.10
 			paper = 0.03
 
+			produced = slaves_goods
+			output = 0.55
+
 			category = building_maintenance
 		}
 
@@ -643,14 +645,14 @@ slave_market = {
 	}
 
 	modifier = {
-		building_enslavement_power = 0.015
+		building_enslavement_power = 0.010
 		local_slave_pop_satisfaction = -0.025
 	}
 
 
 
 	construction_demand = town_building_construction
-	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_town_building_construction mnt_level_cost_trade mnt_weight_slave_market }
+	custom_tags = { mnt_wealth_nobles_estate_construction_allowed mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_town_building_construction mnt_output_slaves_goods mnt_level_cost_trade }
 
 }
 
@@ -658,7 +660,6 @@ slave_market = {
 #Aqueducts
 
 aqueduct_system = {
-	ai_construct_weight = mnt_ai_weight_aqueduct_system
 	custom_tags = { mnt_level_cost_civic }
 	increase_per_level_cost = mnt_civic_increase_per_level_cost
 	audio_tier = 5
@@ -719,7 +720,6 @@ aqueduct_system = {
 }
 
 provincial_chancery = {
-	ai_construct_weight = mnt_ai_weight_provincial_chancery
 	# mnt_urban_only hides the rural icon in the building tooltip.
 	custom_tags = { mnt_level_cost_civic mnt_urban_only }
 	increase_per_level_cost = mnt_civic_increase_per_level_cost
@@ -771,7 +771,6 @@ provincial_chancery = {
 
 #M&T created building
 urban_amenities = {
-	ai_construct_weight = mnt_ai_weight_urban_amenities
 	is_foreign = no
 	pop_type = burghers
 	max_levels = urban_amenities_max_level
@@ -814,6 +813,7 @@ urban_amenities = {
 	modifier = {
 		free_building_levels = 5
 		local_monthly_development = 0.0001
+		local_population_capacity = 3
 	} 
 
 	build_time = large_capital_build_time

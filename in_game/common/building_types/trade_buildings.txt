@@ -1,5 +1,4 @@
 ﻿marketplace = {
-	ai_construct_weight = mnt_ai_weight_marketplace
 	increase_per_level_cost = mnt_trade_increase_per_level_cost
 	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_town_building_construction mnt_weight_trade_capacity mnt_level_cost_trade }
 	audio_tier = 1
@@ -58,7 +57,6 @@
 }
 
 merchants_quarters = {
-	ai_construct_weight = mnt_ai_weight_merchants_quarters
 	increase_per_level_cost = mnt_trade_increase_per_level_cost
 	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_town_building_construction mnt_weight_trade_capacity mnt_level_cost_trade }
 	audio_tier = 2
@@ -112,8 +110,8 @@ merchants_quarters = {
 		
 		local_market_access = 0.005
 		
-		local_merchant_power = 2
-		local_trades_per_burgher = 2
+		local_merchant_power = 1.5
+		local_trades_per_burgher = 1.5
 		local_merchant_capacity = mnt_merchants_quarters_merchant_capacity
 	}
 	
@@ -121,7 +119,6 @@ merchants_quarters = {
 }
 
 grand_marketplace = {
-	ai_construct_weight = mnt_ai_weight_grand_marketplace
 	increase_per_level_cost = mnt_trade_increase_per_level_cost
 	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_town_building_construction mnt_weight_trade_capacity mnt_level_cost_trade }
 	audio_tier = 3
@@ -174,8 +171,8 @@ grand_marketplace = {
 		
 		local_market_access = 0.01
 		
-		local_merchant_power = 3
-		local_trades_per_burgher = 3
+		local_merchant_power = 2.0
+		local_trades_per_burgher = 2.0
 		local_merchant_capacity = mnt_grand_marketplace_merchant_capacity
 	}
 	
@@ -183,7 +180,6 @@ grand_marketplace = {
 }
 
 commerce_center = {
-	ai_construct_weight = mnt_ai_weight_commerce_center
 	increase_per_level_cost = mnt_trade_increase_per_level_cost
 	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_town_building_construction mnt_weight_trade_capacity mnt_level_cost_trade }
 	audio_tier = 5
@@ -249,7 +245,6 @@ commerce_center = {
 }
 
 port_authority = {
-	ai_construct_weight = mnt_ai_weight_port_authority
 	increase_per_level_cost = mnt_trade_increase_per_level_cost
 	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_demand_town_building_construction mnt_weight_trade_capacity mnt_level_cost_trade }
 	audio_tier = 2

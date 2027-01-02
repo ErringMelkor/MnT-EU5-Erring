@@ -35,7 +35,6 @@ Decoded in the monthly location pass `0x143395e70`. Checked on Florence in the v
 - `building_employment_size_amount` (building scope) is the jobs the building offers now: `employment_size` × level for an open building, 0 for an open building with input access 0 or potential profit below 0. A closed building (`is_opened = no`) still reads its full jobs while it hires nobody (Florence 1837: closed Mason offer 4.5, hired 0). So jobs the cap counts but no building offers = full size − (offered if open, else 0) (game, 1.4.9, 2026-12-05).
 - `local_<type>_desired_pop = -1` sized N takes N × 1,000 pops off the cap, the same unit as `employment_size`: size 2.48 showed -2,480 in Florence's burgher cap tooltip (game, 2026-12-05).
 - `unemployed_pops_of_pop_type_in_location` and the census "Unemployed <type>" columns go negative when the location has unfilled jobs of that type. A negative value is the number of open jobs (user, 2026-12-05).
-- The jobs of a building level count as filled as soon as its construction starts. `unemployed_pops_of_pop_type_in_location` falls by the level's `employment_size` at once, in the same effect (measured over 619 starts, 2026-12-18).
 
 **Result:** buildings that do not hire still hold the cap up, so their pops stay as unemployed pops at the cap. Florence had 21,828 burghers at a cap of 21,821, 9,530 burgher jobs and 12,298 unemployed burghers. 94 burgher building levels hired nobody and held 9,400 of the cap.
 
@@ -78,7 +77,6 @@ Decoded from Ghidra only; not yet checked on a live game.
 
 **Engine-applied static modifiers** (`0x1431b07c0`, location update)
 - Population at or below capacity: `approaching_capacity` at scale clamp((population / capacity − `GROWTH_DAMPING_START`) / (1 − `GROWTH_DAMPING_START`), 0, 1). Vanilla 0.6 starts it at 60% of capacity. It does not apply above capacity (rechecked 2026-12-12).
-- Population capacity (decoded, exe 1.4.10 `0x1431293a0`; confirmed in game on 19,017 locations, 2026-12-19) = `local_population_capacity` × (1 + `local_population_capacity_modifier` + the owner's `global_population_capacity_modifier`) × (1 + `total_population_capacity_modifier`). So it has three parts that multiply. `total_population_capacity_modifier` is a location modifier; no vanilla file sets it, but it works from static modifiers and vegetation.
 - Population above capacity: `overpopulation` at scale (population − capacity) / capacity, and `overpopulation_growth` at scale 1 + that excess.
 - Free land (rechecked 2026-12-12): at or below capacity, a location with an owner (+0xbc8) and a nonzero `free_capacity_attracts_pops` gets one of two modifiers, both at scale free share = (capacity − population) / capacity. `abundant_free_land` applies when the free share is at least 0.9 and population is below 10 (10,000 people), so its scale is 0.9 to 1. Otherwise `available_free_land` applies, at scale 0 to 1. The two never stack. There is no other threshold. Every MnT climate sets `free_capacity_attracts_pops`.
 - Food price: scale = (market food price - `FOOD_PRICE`) / `FOOD_PRICE`, clamped to -0.5..0.5. Above 0 gives `expensive_food_in_location` at that scale, below 0 gives `cheap_food_in_location` at minus that scale (decoded 1.4.10; economy.md "Market food price").
@@ -122,7 +120,7 @@ Tick task `969_UpdateLocationsForMigration` runs `0x143392220` for every locatio
 **Destination choice.** One destination per source location per run, from the market's above-average list:
 - score = (destination attraction − source attraction).
 - × 10 if both locations have the same owner. A different owner is skipped when either owner has `disallow_migration_beyond_borders`.
-- × settler pull: 1 + `SETTLER_PULL_BASE` × (1 − years since the destination changed owner / `SETTLER_PULL_RAMP_YEARS`), only when the new and old owners have different primary cultures and within the ramp years. `SETTLER_PULL_RAMP_YEARS = 0` turns the pull off and removes its tooltip line; `SETTLER_PULL_BASE = 0` keeps a 1.00x line.
+- × settler pull: 1 + `SETTLER_PULL_BASE` × (1 − years since the destination changed owner / `SETTLER_PULL_RAMP_YEARS`), only when the new and old owners have different primary cultures and within the ramp years.
 - × distance factor 1 − clamp(map distance, 1, 300) / 600, so 0.5 to 0.998.
 - × a random factor 0.5 to 1.5 from a table keyed on the location.
 - The highest score wins if it is above 0.009.
@@ -160,27 +158,6 @@ Tick task `969_UpdateLocationsForMigration` runs `0x143392220` for every locatio
 - Levies: raising a levy takes its size from the location's pops (`0x1435b4170`, × `ARMY_LEVY_SIZE_IMPACT_SUPPORT` 1, navy `NAVY_LEVY_SIZE_IMPACT_SUPPORT`). Disbanding gives back what is left (`0x14240ba30`). So the pop count drops while levies serve, and only casualties are lost.
 - `devastation` scales its block by 0 to -1, so a positive value there acts as a penalty. For example, `local_population_growth = 0.015` in the block gives -1.5% a year at full devastation.
 - A one-month population change is dominated by disease outbreak timing: in a 1462 test, locations under 80% fill gained between -146k and +162k per month, while the same locations without disease, war or occupation gained 57k to 114k every month.
-
-## Slaves: the Good and the Pops (exe 1.4.10, static, 2026-12-22)
-
-Keywords: slaves, slaves_goods, slave trade, slave market, building_enslavement_power, unemployed_slave_promotion, TRADE_SLAVE_FACTOR, SLAVE_MONTHLY_MAX_DISTRIBUTION, exe trace
-Related: [Pop caps, promotion and demotion (exe 1.4.9 and game, 2026-12-04)](#pop-caps-promotion-and-demotion-exe-149-and-game-2026-12-04), [Prices, Demand and Markets](economy.md#prices-demand-and-markets)
-
-Decoded from Ghidra only; not yet checked on a live game.
-
-- The good and the pops are two separate systems. A building makes `slaves_goods` from its inputs and staff, and uses no slave pops for it. A building that consumes `slaves_goods` gets no pops from it. The only link is a trade of the good between two markets, which also moves pops.
-- Trade move (`977_SlaveryImports`, `0x143cc0890`): pops moved per month, in thousands = trade volume x backed share x `TRADE_SLAVE_FACTOR` (0.2).
-- Backed share (`0x142e097c0`) = min(1, source pops in thousands / total slave export volume of the source market). Source pops are all slave pops, employed ones too, in locations of that market with a building that has a method producing `slaves_goods`. Staff and output of the building are not read. A market with exports but no such building passes on the backed share of its own imports, up to two passes.
-- The importing market splits each trade equally between all its locations below their slave cap, and does not read how many slaves each one needs. With no such location, the good arrives and no pops move. Source locations are emptied in list order.
-- Move inside a market (`977_SlaveryDistribution`, `0x143cc4550`): slaves over the cap of their location go to locations of the same market under their cap, in any country. No good, trade or slave market is needed. A location receives at most `SLAVE_MONTHLY_MAX_DISTRIBUTION` (0.25 = 250 pops) per month. The largest need goes first, and sources are chosen at random, weighted by surplus.
-- Both moves skip locations whose owner has `slavery_blocked`, as receivers. The move inside a market also skips them as sources.
-- The slave cap is the job slots of buildings with `pop_type = slaves`. With `allow_rgo_slave_demand`, free RGO jobs count as need too, and each 1,000 free RGO jobs demand 0.2 `slaves_goods`.
-- Who has `allow_rgo_slave_demand` in vanilla: the Muslim, folk and tonal religion groups, and colonial nations (`subject_modifier` of `colonial_nation`). Christian, dharmic, buddhist and israelite countries do not have it. `has_slavery` is true for every country at the start, so it does not separate them. Vanilla starts with 29.6 million slaves in 1,783 locations, 20.7 million of them in Delhi (1.4.10 setup files, 2026-12-22).
-- Enslavement (`0x143993650`): each building with `building_enslavement_power` converts power x level x employment share (in thousands) per month, at most 1% of the chosen pop. It chooses the largest eligible pop of type peasants, laborers or tribesmen in its own location.
-- Eligible, judged against the building's owner: the religion differs, the religion group differs if the owner's group has `allow_slaves_of_same_group = no`, and the culture is not primary or accepted. `any_pop_can_be_slave` lifts all three.
-- Captives of war (`0x14318ad60`): the occupier needs `auto_slave_raid`, or `auto_slave_raid_different_religion` and a different religion from the location owner. It takes `ENSLAVE_AT_OCCUPATION` x (1 + `slave_raid_efficiency`) of one pop: the largest eligible peasants, laborers or tribesmen pop. Each location has a cooldown of `ENSLAVE_AT_OCCUPATION_DAY_COOLDOWN` days. Privateers use the same function, with a monthly chance of `MONTHLY_PRIVATEER_SLAVE_CHANCE` in 1000.
-- Captive destination (`GetSlaveDestinationForCountry`, `0x14318bc50`), also used for sold prisoners: a random location from the first group that is not empty. (1) Locations the captor owns with a building that can make `slaves_goods`, in the same market as the raided location, if the pop is not of the captor's religion or primary or accepted culture. (2) Any location the captor owns with such a building. (3) Owned locations in the same part of the world as the capital (exact geographic level not decoded). (4) The capital. The search does not read slave jobs, building level or the slave cap. It checks the location's owner, not the building's owner.
-- Freeing (monthly pop pass `0x143398c50`): a slave pop that is not eligible for the location owner, or any slave pop under `slavery_blocked`, becomes peasants at once and in full. An exception holds it if it is eligible for a foreign country with an enslaving building in the location. In a month with no such freeing, unemployed slaves x `unemployed_slave_promotion` become peasants.
 
 ## Moving Pops Between Countries: add_pop Merges, Destroy Before Copy
 

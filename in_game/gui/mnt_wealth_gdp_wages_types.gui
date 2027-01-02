@@ -261,8 +261,7 @@ template mnt_wealth_center_tooltip {
 			}
 			}
 
-			# One cell for each estate with wealth or power here. The color shows the monthly gain or loss, also when it only
-			# changes the invested wealth or the debt.
+			# One cell for each estate with wealth or power here. The color shows the monthly change.
 			TooltipListBase = {
 			hbox = {
 				name = "mnt_wealth_estate_wealth_strip"
@@ -295,21 +294,21 @@ template mnt_wealth_center_tooltip {
 						vbox = {
 						ignoreinvisible = yes
 						text_single = {
-							visible = "[GreaterThan_float(DCEstateMonthlyGain(), '(float)0.005')]"
+							visible = "[GreaterThan_float(DCEstateWealthChange(), '(float)0.005')]"
 							autoresize = yes
 							max_update_rate = 4
 							raw_text = "#color_green [DCDisplayedEstateWealth()|1]#!@gold!"
 							tooltipwidget = { using = mnt_wealth_estate_wealth_tooltip_bound }
 						}
 						text_single = {
-							visible = "[LessThan_float(DCEstateMonthlyGain(), '(float)-0.005')]"
+							visible = "[LessThan_float(DCEstateWealthChange(), '(float)-0.005')]"
 							autoresize = yes
 							max_update_rate = 4
 							raw_text = "#color_red [DCDisplayedEstateWealth()|1]#!@gold!"
 							tooltipwidget = { using = mnt_wealth_estate_wealth_tooltip_bound }
 						}
 						text_single = {
-							visible = "[And(Not(GreaterThan_float(DCEstateMonthlyGain(), '(float)0.005')), Not(LessThan_float(DCEstateMonthlyGain(), '(float)-0.005')))]"
+							visible = "[And(Not(GreaterThan_float(DCEstateWealthChange(), '(float)0.005')), Not(LessThan_float(DCEstateWealthChange(), '(float)-0.005')))]"
 							autoresize = yes
 							max_update_rate = 4
 							raw_text = "#color_white [DCDisplayedEstateWealth()|1]#!@gold!"
@@ -347,26 +346,8 @@ template mnt_wealth_center_tooltip {
 			TooltipListBase = {
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_wage_residuals_tooltip } }
-					blockoverride "row_label" { raw_text = "#explanation_link [Concept('mnt_wealth_wages','Standard Wage')]#!" }
-					blockoverride "row_value" { raw_text = "[FixedPointToFloat(LocationScriptValue('mnt_wealth_local_wage_pool'))|2+=]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_ration_wages_tooltip } }
-					blockoverride "row_label" { raw_text = "#explanation_link [Concept('mnt_wealth_ration_wages','Ration Wages')]#!" }
-					blockoverride "row_value" { raw_text = "[FixedPointToFloat(LocationScriptValue('mnt_wealth_location_ration_wages'))|2+=]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_provisions_demand_tooltip } }
-					blockoverride "row_label" { raw_text = "#explanation_link [Concept('mnt_wealth_provisions_demand','Provisions Demand')]#!" }
-					blockoverride "row_value" { raw_text = "[Subtract_float('(float)0', FixedPointToFloat(LocationScriptValue('mnt_wealth_location_provisions_cost')))|2+=]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" {
-						visible = "[Not(EqualTo_CFixedPoint(LocationScriptValue('mnt_wealth_local_subsistence_income_value'), '(CFixedPoint)0'))]"
-						tooltipwidget = { using = mnt_wealth_local_subsistence_tooltip }
-					}
-					blockoverride "row_label" { raw_text = "#explanation_link [Concept('subsistence_agriculture','Income from Excess Subsistence')]#!" }
-					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_subsistence_income_value')|2+=]@gold!" }
+					blockoverride "row_label" { raw_text = "#explanation_link [Concept('mnt_wealth_wages','Wages')]#!" }
+					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wage_pool')|2+=]@gold!" }
 				}
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_estate_treasury_tooltip } }
@@ -393,19 +374,13 @@ template mnt_wealth_center_tooltip {
 						raw_text = "[Subtract_float('(float)0', FixedPointToFloat(LocationScriptValue('mnt_wealth_location_building_maintenance')))|2+=]@gold!"
 					}
 				}
-				# One line for each estate whose bills are more than its wealth here.
-				vbox = {
-					datamodel = "[DataModelSkipFirst(LocationView.GetLocation.GetOwner.GetGovernment.GetEstates, '(int32)1')]"
-					visible = "[GreaterThan_CFixedPoint(LocationScriptValue('mnt_wealth_location_deficit_covered_by_invested_wealth'), '(CFixedPoint)0.005')]"
-					layoutpolicy_horizontal = expanding
-					ignoreinvisible = yes
-
-					item = {
-						mnt_wealth_formula_row = {
-							blockoverride "row_attributes" { visible = "[GreaterThan_float(DCDeficitCoveredByInvested(), '(float)0.005')]" }
-							blockoverride "row_label" { raw_text = "[Estate.GetType.GetName] Deficit Covered by Invested Wealth" }
-							blockoverride "row_value" { raw_text = "[DCDeficitCoveredByInvested()|2+=]@gold!" }
-						}
+				mnt_wealth_formula_row = {
+					blockoverride "row_attributes" {
+						visible = "[GreaterThan_CFixedPoint(LocationScriptValue('mnt_wealth_location_deficit_covered_by_invested_wealth'), '(CFixedPoint)0.005')]"
+					}
+					blockoverride "row_label" { raw_text = "Deficit Covered by Invested Wealth" }
+					blockoverride "row_value" {
+						raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_location_deficit_covered_by_invested_wealth')|2+=]@gold!"
 					}
 				}
 
@@ -424,13 +399,6 @@ template mnt_wealth_center_tooltip {
 					}
 					blockoverride "row_label" { raw_text = "Estate Construction Last Month" }
 					blockoverride "row_value" { raw_text = "[Subtract_float('(float)0', FixedPointToFloat(LocationScriptValue('mnt_wealth_location_construction_charged_last_month')))|2+=]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" {
-						visible = "[GreaterThan_CFixedPoint(LocationScriptValue('mnt_wealth_location_reclaimed_last_month'), '(CFixedPoint)0')]"
-					}
-					blockoverride "row_label" { raw_text = "Reclaimed Buildings Last Month" }
-					blockoverride "row_value" { raw_text = "[LocationScriptValue('mnt_wealth_location_reclaimed_last_month')|2+=]@gold!" }
 				}
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" {
@@ -470,7 +438,7 @@ template mnt_wealth_estate_investment_rate_tooltip {
 template mnt_wealth_wage_residuals_tooltip {
 	ContextualTooltipType = {
 		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetConceptTexture('mnt_wealth_wages')]" } }
-		blockoverride "title_text" { raw_text = "#T Standard Wage#!" }
+		blockoverride "title_text" { raw_text = "#T Wages#!" }
 		blockoverride "concept_link" { text = "[mnt_wealth_wages|E]" }
 
 		blockoverride "tooltip_content" {
@@ -492,23 +460,15 @@ template mnt_wealth_wage_residuals_tooltip {
 					}
 				}
 				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" {
-						visible = "[GreaterThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_live_subsistence_gross_output'), '(CFixedPoint)0')]"
-						tooltipwidget = { using = mnt_wealth_local_subsistence_tooltip }
-					}
-					blockoverride "row_label" { raw_text = "- #explanation_link [Concept('subsistence_agriculture','Subsistence')]#!" }
-					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_live_subsistence_gross_output')|2]@gold!" }
-				}
-				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_wage_rate_tooltip } }
-					blockoverride "row_label" { raw_text = "× Standard Wage Rate" }
+					blockoverride "row_label" { raw_text = "× Wage Rate" }
 					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_wage_rate_percent')|1]%" }
 				}
 
 				divider_solid_gold = {  }
 
 				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= Standard Wage" }
+					blockoverride "row_label" { raw_text = "= Wages" }
 					blockoverride "row_value" {
 						raw_text = "#bold [LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wage_pool')|2+=]#!@gold!"
 					}
@@ -587,6 +547,11 @@ template mnt_wealth_savings_percentage_tooltip {
 					blockoverride "row_label" { raw_text = "÷ 12 Months" }
 					blockoverride "row_value" { raw_text = "12" }
 				}
+				mnt_wealth_formula_row = {
+					blockoverride "row_attributes" { visible = "[And(GreaterThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_investment_before_limit'), Estate.MakeScope.ScriptValue('mnt_wealth_estate_capital_flow_cap')))]" }
+					blockoverride "row_label" { raw_text = "Limited To" }
+					blockoverride "row_value" { raw_text = "[Estate.MakeScope.ScriptValue('mnt_wealth_estate_capital_flow_cap')|2]@gold!" }
+				}
 				# Seizure: the shortfall under the goal, spread over the refill months and raised by the seizure demand.
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" { visible = "[LessThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0')]" }
@@ -615,27 +580,15 @@ template mnt_wealth_savings_percentage_tooltip {
 					blockoverride "row_label" { raw_text = "= Target per Month" }
 					blockoverride "row_value" { raw_text = "[Estate.MakeScope.ScriptValue('mnt_wealth_estate_treasury_target_rate')|+=2]@gold!" }
 				}
-				divider_solid_gold = { visible = "[And3(Estate.GetCountry.HasHumanController, EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'), Not(EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_treasury_charge_last_month'), '(CFixedPoint)0')))]" }
-				# Last Month matches the line in the estate tooltip. Only player countries record the two charges.
 				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { visible = "[And(Estate.GetCountry.HasHumanController, Not(And(EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_treasury_charge_last_month'), '(CFixedPoint)0'))))]" }
-					blockoverride "row_label" { raw_text = "Last Month" }
-					blockoverride "row_value" { raw_text = "[Estate.MakeScope.ScriptValue('mnt_wealth_estate_treasury_charge_last_month')|+=2]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { visible = "[And(Estate.GetCountry.HasHumanController, Not(And(EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'), EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_treasury_charge_last_month'), '(CFixedPoint)0'))))]" }
-					blockoverride "row_label" { raw_text = "This Month" }
-					blockoverride "row_value" { raw_text = "[Estate.MakeScope.ScriptValue('mnt_wealth_estate_treasury_charge_this_month')|+=2]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { visible = "[Not(And(EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'), Or(Not(Estate.GetCountry.HasHumanController), EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_treasury_charge_last_month'), '(CFixedPoint)0'))))]" }
-					blockoverride "row_label" { raw_text = "[Select_CString(Estate.GetCountry.HasHumanController, 'Next Month', 'Current per Month')]" }
+					blockoverride "row_attributes" { visible = "[Or(GreaterThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'), LessThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'))]" }
+					blockoverride "row_label" { raw_text = "Current per Month" }
 					blockoverride "row_value" { raw_text = "#bold [Estate.MakeScope.ScriptValue('mnt_wealth_estate_treasury_current_rate')|+=2]@gold!#!" }
 				}
 			}
 			TooltipTextBlock = {
 				visible = "[And(Or(GreaterThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'), LessThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0')), Not(EqualTo_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment'), Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'))))]"
-				blockoverride "text" { raw_text = "Each month, the rate closes [Estate.MakeScope.ScriptValue('mnt_wealth_current_capital_flow_monthly_step')|%0] of the gap to the target." }
+				blockoverride "text" { raw_text = "The current rate grows toward the target by [Estate.MakeScope.ScriptValue('mnt_wealth_current_capital_flow_monthly_step')|%0] of the difference each month." }
 			}
 			TooltipTextBlock = {
 				visible = "[Not(Or(GreaterThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0'), LessThan_CFixedPoint(Estate.MakeScope.ScriptValue('mnt_wealth_estate_location_investment_target'), '(CFixedPoint)0')))]"
@@ -787,60 +740,6 @@ template mnt_wealth_hide_if_wealth_modifier {
 # Gives a hidden wealth-modifier icon slot a size of 0, so the icon row has no gap.
 template mnt_wealth_collapse_if_wealth_modifier_small {
 	size = "[Select_CVector2f(Not(IsMnTHiddenModifier()), '(CVector2f)26,26', '(CVector2f)0,0')]"
-}
-
-template mnt_wealth_provisions_demand_tooltip {
-	ContextualTooltipType = {
-		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetConceptTexture('mnt_wealth_provisions_demand')]" } }
-		blockoverride "title_text" { raw_text = "#T Provisions Demand#!" }
-		blockoverride "concept_link" { text = "[mnt_wealth_provisions_demand|E]" }
-		blockoverride "tooltip_content" {
-			TooltipListBase = {
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "Provisions Bought by Local Pops" }
-					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_location_provisions_bought')|2]" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "× Price of Provisions" }
-					blockoverride "row_value" { raw_text = "[ChargedProvisionsPrice()|2]@gold!" }
-				}
-
-				divider_solid_gold = {  }
-
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= #explanation_link [Concept('mnt_wealth_provisions_demand','Provisions Demand')]#!" }
-					blockoverride "row_value" { raw_text = "#bold [Subtract_float('(float)0', FixedPointToFloat(LocationScriptValue('mnt_wealth_location_provisions_cost')))|2+=]#!@gold!" }
-				}
-			}
-		}
-	}
-}
-
-template mnt_wealth_estate_provisions_row {
-	ContextualTooltipType = {
-		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetEstateIcon(Estate.GetType)]" } }
-		blockoverride "title_text" { raw_text = "#T [Estate.GetType.GetNameWithNoTooltip] Provisions Demand#!" }
-		blockoverride "concept_link" { text = "[mnt_wealth_provisions_demand|E]" }
-		blockoverride "tooltip_content" {
-			TooltipListBase = {
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "Provisions Bought by Local [Estate.GetType.GetNameWithNoTooltip] Pops" }
-					blockoverride "row_value" { raw_text = "[DCEstateProvisionsBought()|2]" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "× Price of Provisions" }
-					blockoverride "row_value" { raw_text = "[ChargedProvisionsPrice()|2]@gold!" }
-				}
-
-				divider_solid_gold = {  }
-
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= [Estate.GetType.GetNameWithNoTooltip] #explanation_link [Concept('mnt_wealth_provisions_demand','Provisions Demand')]#!" }
-					blockoverride "row_value" { raw_text = "#bold [Subtract_float('(float)0', DCEstateProvisionsCost())|2+=]#!@gold!" }
-				}
-			}
-		}
-	}
 }
 
 template mnt_wealth_investment_spending_tooltip {
@@ -1017,66 +916,19 @@ template mnt_wealth_gross_output_header_tooltip {
 	}
 }
 
-template mnt_wealth_ration_wages_tooltip {
-	ContextualTooltipType = {
-		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetConceptTexture('mnt_wealth_ration_wages')]" } }
-		blockoverride "title_text" { raw_text = "#T Ration Wages#!" }
-		blockoverride "concept_link" { text = "[mnt_wealth_ration_wages|E]" }
-		blockoverride "tooltip_content" {
-			TooltipTextBlock = {
-				blockoverride "text" { raw_text = "Workers' wages are divided into two parts, their Ration Wage and their Standard Wage. The portion of wages allocated to feeding each pop is their Ration Wage. Anything extra they make is their Standard Wage. Ration Wages will increase with larger portions of the population taking up jobs. The Ration Wage will be reduced by producing more Gross Output per worker." }
-			}
-
-			TooltipListBase = {
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_provisions_demand_tooltip } }
-					blockoverride "row_label" { raw_text = "Workers' #explanation_link [Concept('mnt_wealth_provisions_demand','Provisions')]#!" }
-					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_location_ration_wages')|2]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "÷ #explanation_link [Concept('mnt_wealth_cached_gross_output','Gross Output')]#! Before Wages" }
-					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_location_employer_output')|2]@gold!" }
-				}
-
-				divider_solid_gold = {  }
-
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= Ration Wage Rate" }
-					blockoverride "row_value" { raw_text = "#bold [LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_ration_wages_rate_percent')|1]%#!" }
-				}
-			}
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-				ignoreinvisible = yes
-				datamodel = "[LocationView.GetLocation.GetTimedModifiers]"
-
-				item = {
-					TooltipStringPairList = {
-						visible = "[IsModifier('mnt_wealth_ration_wages')]"
-						layoutpolicy_horizontal = expanding
-						blockoverride "block_title" { raw_text = "#T Ration Wages Effects#!" }
-						textcontext = "[TimedModifier.GetModifierEffect]"
-					}
-				}
-			}
-		}
-	}
-}
-
 template mnt_wealth_wage_rate_tooltip {
 	ContextualTooltipType = {
 		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetConceptTexture('mnt_wealth_wages')]" } }
-		blockoverride "title_text" { raw_text = "#T Standard Wage#!" }
+		blockoverride "title_text" { raw_text = "#T Wage Rate#!" }
 		blockoverride "concept_link" { text = "[mnt_wealth_wages|E]" }
 
 		blockoverride "tooltip_content" {
 			TooltipTextBlock = {
-				blockoverride "text" { raw_text = "Standard Wages are multiplied by the Local Standard Wage Modifier from labor availability. Locations with large numbers of peasants, tribesmen and slaves will have a harder time raising their Standard Wage." }
+				blockoverride "text" { raw_text = "Wage rates are multiplied by the Local Wage Rate Modifier from labor availability. Locations with large numbers of peasants, tribesmen and slaves will have a harder time raising their wage rate." }
 			}
 
 			TooltipListBase = {
-				blockoverride "block_title" { raw_text = "#T Standard Wage#!" }
+				blockoverride "block_title" { raw_text = "#T Wage Rate#!" }
 
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" {
@@ -1108,7 +960,7 @@ template mnt_wealth_wage_rate_tooltip {
 							blockoverride "modifier_description" { textcontext = "[LocationView.GetLocation.GetDescriptionFor('mnt_wealth_local_wage_rate_modifier')]" }
 						}
 					}
-					blockoverride "row_label" { raw_text = "× (100% + [ShowModifierTypeName('mnt_wealth_local_wage_rate_modifier')])" }
+					blockoverride "row_label" { raw_text = "x (100% + [ShowModifierTypeName('mnt_wealth_local_wage_rate_modifier')])" }
 					blockoverride "row_value" {
 						raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_wage_rate_multiplier_percent')|0]%"
 					}
@@ -1117,14 +969,14 @@ template mnt_wealth_wage_rate_tooltip {
 				divider_solid_gold = {  }
 
 				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= Standard Wage" }
+					blockoverride "row_label" { raw_text = "= Wage Rate" }
 					blockoverride "row_value" {
 						raw_text = "#bold [LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_wage_rate_computed_percent')|1]%#!"
 					}
 				}
 			}
 			TooltipListBase = {
-				blockoverride "block_title" { raw_text = "#T Minimum Standard Wage#!" }
+				blockoverride "block_title" { raw_text = "#T Minimum Wage Rate#!" }
 
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" {
@@ -1152,7 +1004,7 @@ template mnt_wealth_wage_rate_tooltip {
 				divider_solid_gold = {  }
 
 				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= Minimum Standard Wage" }
+					blockoverride "row_label" { raw_text = "= Minimum Wage Rate" }
 					blockoverride "row_value" {
 						raw_text = "#bold [LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_minimum_wage_percent')|1]%#!"
 					}
@@ -1169,7 +1021,7 @@ template mnt_wealth_wage_rate_tooltip {
 					TooltipStringPairList = {
 						visible = "[IsModifier('mnt_wealth_wage_burden')]"
 						layoutpolicy_horizontal = expanding
-						blockoverride "block_title" { raw_text = "#T Standard Wage Effects#!" }
+						blockoverride "block_title" { raw_text = "#T Wage Rate Effects#!" }
 						textcontext = "[TimedModifier.GetModifierEffect]"
 					}
 				}
@@ -1229,26 +1081,11 @@ template mnt_wealth_estate_wealth_tooltip {
 
 			TooltipListBase = {
 				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_estate_wage_residual_tooltip } }
-					blockoverride "row_label" { raw_text = "[Estate.GetType.GetNameWithNoTooltip] #explanation_link [Concept('mnt_wealth_wages','Standard Wage')]#!" }
-					blockoverride "row_value" { raw_text = "[DCEstateWages()|2+=]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { visible = "[GreaterThan_float(Subtract_float(DCEstateProvisionsCost(), DCEstateIdleProvisionsCost()), '(float)0.005')]" }
-					blockoverride "row_label" { raw_text = "[Estate.GetType.GetNameWithNoTooltip] #explanation_link [Concept('mnt_wealth_ration_wages','Ration Wages')]#!" }
-					blockoverride "row_value" { raw_text = "[Subtract_float(DCEstateProvisionsCost(), DCEstateIdleProvisionsCost())|2+=]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_estate_provisions_row } }
-					blockoverride "row_label" { raw_text = "[Estate.GetType.GetNameWithNoTooltip] #explanation_link [Concept('mnt_wealth_provisions_demand','Provisions Demand')]#!" }
-					blockoverride "row_value" { raw_text = "[Subtract_float('(float)0', DCEstateProvisionsCost())|2+=]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { block "subsistence_income_attributes" {  } }
+					blockoverride "row_attributes" { block "wage_residual_tooltip" {  } }
 					blockoverride "row_label" {
-						raw_text = "[Estate.GetType.GetNameWithNoTooltip] #explanation_link [Concept('subsistence_agriculture','Income from Excess Subsistence')]#!"
+						raw_text = "[Estate.GetType.GetNameWithNoTooltip] #explanation_link [Concept('mnt_wealth_wages','Wages')]#!"
 					}
-					blockoverride "row_value" { block "subsistence_income_value" { raw_text = "" } }
+					blockoverride "row_value" { block "wage_residual_value" { raw_text = "" } }
 				}
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" { block "estate_investment_tooltip" {  } visible = "[Not(LessThan_float(DCEstateLocalCapitalFlow(), '(float)0'))]" }
@@ -1288,7 +1125,7 @@ template mnt_wealth_estate_wealth_tooltip {
 				}
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" { visible = "[GreaterThan_float(DCDeficitCoveredByInvested(), '(float)0.005')]" }
-					blockoverride "row_label" { raw_text = "[Estate.GetType.GetNameWithNoTooltip] Deficit Covered by Invested Wealth" }
+					blockoverride "row_label" { raw_text = "Deficit Covered by Invested Wealth" }
 					blockoverride "row_value" { block "deficit_covered_value" { raw_text = "" } }
 				}
 
@@ -1306,11 +1143,6 @@ template mnt_wealth_estate_wealth_tooltip {
 					blockoverride "row_label" { raw_text = "[Estate.GetType.GetNameWithNoTooltip] Construction Last Month" }
 					blockoverride "row_value" { raw_text = "[Subtract_float('(float)0', DCEstateConstructionCharged())|2+=]@gold!" }
 				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { visible = "[GreaterThan_float(DCEstateReclaimed(), '(float)0')]" }
-					blockoverride "row_label" { raw_text = "[Estate.GetType.GetNameWithNoTooltip] Reclaimed Buildings Last Month" }
-					blockoverride "row_value" { raw_text = "[DCEstateReclaimed()|2+=]@gold!" }
-				}
 			}
 
 			TooltipTextBlock = {
@@ -1320,10 +1152,6 @@ template mnt_wealth_estate_wealth_tooltip {
 			TooltipTextBlock = {
 				visible = "[And(GreaterThan_float(DCPlannedBuildingRequiredBudget(), '(float)0'), GreaterThan_float(DCPlannedBuildingWaitsForIncome(), '(float)0'))]"
 				blockoverride "text" { raw_text = "Saving up to build a [DCPlannedBuilding().GetBuildingType.GetName]. This will cost [DCPlannedBuildingRequiredBudget()|1]@gold! and the [Estate.GetName] will not spend more than [FixedPointToFloat(LocationScriptValue('mnt_wealth_estate_building_budget_share'))|%0] of their wealth on any one construction. Construction will begin when the [Estate.GetName] has saved [Divide_float(DCPlannedBuildingRequiredBudget(), FixedPointToFloat(LocationScriptValue('mnt_wealth_estate_building_budget_share')))|1]@gold! and makes at least [FixedPointToFloat(LocationScriptValue('mnt_wealth_estate_building_minimum_monthly_net_income'))|1]@gold! a month here." }
-			}
-			TooltipTextBlock = {
-				visible = "[GreaterThan_float(DCEstateReclaimPlanned(), '(float)0')]"
-				blockoverride "text" { raw_text = "The [Estate.GetType.GetNameWithNoTooltip] estate are preparing to dismantle a [DCReclaimBuilding().GetBuildingType.GetName]. They believe their workers and what they can salvage from the [DCReclaimBuilding().GetBuildingType.GetName]'s construction costs would be better suited elsewhere." }
 			}
 		}
 	}
@@ -1339,11 +1167,8 @@ template mnt_wealth_estate_wealth_tooltip_bound {
 	blockoverride "wealth_share_display" {
 		raw_text = "([FixedPointToFloat(DCWealthShareDrift())|%2+=]) [FixedPointToFloat(DCEstateWealthFraction())|%0]"
 	}
-	blockoverride "subsistence_income_attributes" {
-		visible = "[Or(GreaterThan_float(DCEstateSubsistenceIncome(), '(float)0'), LessThan_float(DCEstateSubsistenceIncome(), '(float)0'))]"
-		tooltipwidget = { using = mnt_wealth_estate_subsistence_tooltip }
-	}
-	blockoverride "subsistence_income_value" { raw_text = "[DCEstateSubsistenceIncome()|2+=]@gold!" }
+	blockoverride "wage_residual_tooltip" { tooltipwidget = { using = mnt_wealth_estate_wage_residual_tooltip } }
+	blockoverride "wage_residual_value" { raw_text = "[DCEstateIncome()|2+=]@gold!" }
 	blockoverride "estate_investment_tooltip" { tooltipwidget = { using = mnt_wealth_estate_treasury_row } }
 	blockoverride "estate_investment_value" { raw_text = "[DCEstateLocalCapitalFlow()|2+=]@gold!" }
 	blockoverride "invested_outflow_tooltip" { tooltipwidget = { using = mnt_wealth_estate_invested_row } }
@@ -1538,42 +1363,14 @@ template mnt_wealth_drift_gold_tooltip {
 template mnt_wealth_estate_wage_residual_tooltip {
 	ContextualTooltipType = {
 		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetEstateIcon(Estate.GetType)]" } }
-		blockoverride "title_text" { raw_text = "#T [Estate.GetType.GetNameWithNoTooltip] Standard Wage#!" }
+		blockoverride "title_text" { raw_text = "#T [Estate.GetType.GetNameWithNoTooltip] Wages#!" }
 		blockoverride "concept_link" { text = "[mnt_wealth_wages|E]" }
 		blockoverride "tooltip_content" {
 			TooltipListBase = {
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_wage_residuals_tooltip } }
-					blockoverride "row_label" { raw_text = "#explanation_link [Concept('mnt_wealth_wages','Local Standard Wage')]#!" }
+					blockoverride "row_label" { raw_text = "#explanation_link [Concept('mnt_wealth_wages','Local Wages')]#!" }
 					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wage_pool')|2]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "× [Estate.GetType.GetNameWithNoTooltip] Relative Power" }
-					blockoverride "row_value" { raw_text = "[FixedPointToFloat(DCEstateWageShare())|%1]" }
-				}
-
-				divider_solid_gold = {  }
-
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= [Estate.GetType.GetNameWithNoTooltip] Standard Wage" }
-					blockoverride "row_value" { raw_text = "#bold [DCEstateWages()|2+=]#!@gold!" }
-				}
-			}
-		}
-	}
-}
-
-template mnt_wealth_estate_subsistence_tooltip {
-	ContextualTooltipType = {
-		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetEstateIcon(Estate.GetType)]" } }
-		blockoverride "title_text" { raw_text = "#T [Estate.GetType.GetNameWithNoTooltip] Income from Excess Subsistence#!" }
-		blockoverride "concept_link" { text = "[subsistence_agriculture|E]" }
-		blockoverride "tooltip_content" {
-			TooltipListBase = {
-				mnt_wealth_formula_row = {
-					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_local_subsistence_tooltip } }
-					blockoverride "row_label" { raw_text = "#explanation_link [Concept('subsistence_agriculture','Local Income from Excess Subsistence')]#!" }
-					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_subsistence_income_value')|2]@gold!" }
 				}
 				mnt_wealth_formula_row = {
 					blockoverride "row_attributes" { tooltipwidget = { using = mnt_wealth_share_drift_tooltip } }
@@ -1586,36 +1383,8 @@ template mnt_wealth_estate_subsistence_tooltip {
 				divider_solid_gold = {  }
 
 				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= [Estate.GetType.GetNameWithNoTooltip] Income from Excess Subsistence" }
-					blockoverride "row_value" { raw_text = "#bold [DCEstateSubsistenceIncome()|2+=]#!@gold!" }
-				}
-			}
-		}
-	}
-}
-
-template mnt_wealth_local_subsistence_tooltip {
-	ContextualTooltipType = {
-		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetConceptTexture('subsistence_agriculture')]" } }
-		blockoverride "title_text" { raw_text = "#T Income from Excess Subsistence#!" }
-		blockoverride "concept_link" { text = "[subsistence_agriculture|E]" }
-		blockoverride "tooltip_content" {
-			max_update_rate = 4
-			TooltipListBase = {
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "Subsistence Output" }
-					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_live_subsistence_gross_output')|2]@gold!" }
-				}
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "- Food Eaten" }
-					blockoverride "row_value" { raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_subsistence_food_eaten')|2]@gold!" }
-				}
-
-				divider_solid_gold = {  }
-
-				mnt_wealth_formula_row = {
-					blockoverride "row_label" { raw_text = "= Income from Excess Subsistence" }
-					blockoverride "row_value" { raw_text = "#bold [LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_subsistence_income_value')|2+=]#!@gold!" }
+					blockoverride "row_label" { raw_text = "= [Estate.GetType.GetNameWithNoTooltip] Wages Paid In" }
+					blockoverride "row_value" { raw_text = "#bold [DCEstateIncome()|2+=]#!@gold!" }
 				}
 			}
 		}
@@ -1977,8 +1746,8 @@ types MnTWealthTypes
 		}
 
 		widget = {
-			position = { 29 29 }
-			size = { 218 218 }
+			position = { 28 28 }
+			size = { 220 220 }
 			alwaystransparent = yes
 			background = { texture = "gfx/interface/mnt_wealth/mnt_wealth_ring_edge_brown.dds" texture_density = 2 }
 		}
@@ -2015,8 +1784,8 @@ types MnTWealthTypes
 
 			# The disc texture is also the click shape, so the ring and the panel corner stay outside the button.
 			button = {
-				position = { 9 9 }
-				size = { 182 182 }
+				position = { 10 10 }
+				size = { 180 180 }
 				texture = "gfx/interface/mnt_wealth/mnt_wealth_disc_tinted.dds"
 				texture_density = 2
 				intersectionmask = yes
@@ -2093,174 +1862,87 @@ types MnTWealthTypes
 			}
 
 			widget = {
-				position = { 9 9 }
-				size = { 182 182 }
+				position = { 10 10 }
+				size = { 180 180 }
 				alwaystransparent = yes
 				background = { texture = "gfx/interface/mnt_wealth/mnt_wealth_ring_edge_brown.dds" texture_density = 2 }
 			}
 
-			# The rows stay together in the middle of this height, with or without Ration Wages. Each
-			# number has a fixed box as wide as the circle is at its height, and a longer number shrinks to fit the box.
-			widget = {
+			text_single = {
 				parentanchor = top|right
-				position = { -10 26 }
-				size = { 80 64 }
+				position = { -30 42 }
+				autoresize = yes
+				max_update_rate = 6
+				default_format = "#color_yellow"
+				tooltipwidget = { using = mnt_wealth_wage_rate_tooltip }
+				raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_wage_rate_percent')|1]%"
+			}
+			icon = {
+				parentanchor = top|right
+				position = { -10 42 }
+				size = { 18 18 }
+				texture = "[GetConceptTexture('mnt_wealth_wages')]"
+				tooltipwidget = { using = mnt_wealth_wage_rate_tooltip }
+			}
+
+			# Each parent checks the sign of the wealth change. Its rows check only the size of the wealth.
+			flowcontainer = {
 				alwaystransparent = yes
+				parentanchor = top|right
+				position = { -10 64 }
+				ignoreinvisible = yes
+				max_update_rate = 4
+				visible = "[GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_change'), '(CFixedPoint)0')]"
+				text_single = {
+					autoresize = yes
+					max_update_rate = 4
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)100')]"
+					default_format = "#color_green"
+					raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|0]@gold!"
+				}
+				text_single = {
+					autoresize = yes
+					max_update_rate = 4
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)10'), LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)100'))]"
+					default_format = "#color_green"
+					raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|1]@gold!"
+				}
+				text_single = {
+					autoresize = yes
+					max_update_rate = 4
+					visible = "[LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)10')]"
+					default_format = "#color_green"
+					raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|2]@gold!"
+				}
+			}
 
-				vbox = {
-					ignoreinvisible = yes
-					alwaystransparent = yes
-
-					expand = {  }
-					widget = {
-						visible = "[GreaterThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_ration_wages_rate_percent'), '(CFixedPoint)0')]"
-						size = { 80 21 }
-						alwaystransparent = yes
-
-						text_single = {
-							visible = "[And(GreaterThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_ration_wages_rate_percent'), '(CFixedPoint)0'), LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_ration_wages_rate_percent'), '(CFixedPoint)10'))]"
-							parentanchor = right|vcenter
-							position = { -20 0 }
-							size = { 26 20 }
-							autoresize = no
-							align = right|nobaseline
-							fontsize_min = 8
-							max_update_rate = 6
-							default_format = "#color_red"
-							tooltipwidget = { using = mnt_wealth_ration_wages_tooltip }
-							raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_ration_wages_rate_percent')|1]%"
-						}
-						text_single = {
-							visible = "[GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_ration_wages_rate_percent'), '(CFixedPoint)10')]"
-							parentanchor = right|vcenter
-							position = { -20 0 }
-							size = { 26 20 }
-							autoresize = no
-							align = right|nobaseline
-							fontsize_min = 8
-							max_update_rate = 6
-							default_format = "#color_red"
-							tooltipwidget = { using = mnt_wealth_ration_wages_tooltip }
-							raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_ration_wages_rate_percent')|0]%"
-						}
-						icon = {
-							visible = "[GreaterThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_ration_wages_rate_percent'), '(CFixedPoint)0')]"
-							parentanchor = right|vcenter
-							position = { 0 0 }
-							size = { 18 18 }
-							texture = "[GetConceptTexture('mnt_wealth_ration_wages')]"
-							tooltipwidget = { using = mnt_wealth_ration_wages_tooltip }
-						}
-					}
-
-					widget = {
-						size = { 80 21 }
-						alwaystransparent = yes
-
-						text_single = {
-							parentanchor = right|vcenter
-							position = { -20 0 }
-							size = { 34 20 }
-							autoresize = no
-							align = right|nobaseline
-							fontsize_min = 8
-							max_update_rate = 6
-							default_format = "#color_yellow"
-							tooltipwidget = { using = mnt_wealth_wage_rate_tooltip }
-							raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_wage_rate_percent')|1]%"
-						}
-						icon = {
-							parentanchor = right|vcenter
-							position = { 0 0 }
-							size = { 18 18 }
-							texture = "[GetConceptTexture('mnt_wealth_wages')]"
-							tooltipwidget = { using = mnt_wealth_wage_rate_tooltip }
-						}
-					}
-
-					# Each parent checks the sign of the wealth change. Its rows check only the size of the wealth.
-					widget = {
-						size = { 80 21 }
-						alwaystransparent = yes
-
-						flowcontainer = {
-							alwaystransparent = yes
-							parentanchor = right|vcenter
-							position = { 0 0 }
-							ignoreinvisible = yes
-							max_update_rate = 4
-							visible = "[GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_change'), '(CFixedPoint)0')]"
-							text_single = {
-								size = { 74 20 }
-								autoresize = no
-								align = right|nobaseline
-								fontsize_min = 8
-								max_update_rate = 4
-								visible = "[GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)100')]"
-								default_format = "#color_green"
-								raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|0]@gold!"
-							}
-							text_single = {
-								size = { 74 20 }
-								autoresize = no
-								align = right|nobaseline
-								fontsize_min = 8
-								max_update_rate = 4
-								visible = "[And(GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)10'), LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)100'))]"
-								default_format = "#color_green"
-								raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|1]@gold!"
-							}
-							text_single = {
-								size = { 74 20 }
-								autoresize = no
-								align = right|nobaseline
-								fontsize_min = 8
-								max_update_rate = 4
-								visible = "[LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)10')]"
-								default_format = "#color_green"
-								raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|2]@gold!"
-							}
-						}
-						flowcontainer = {
-							alwaystransparent = yes
-							parentanchor = right|vcenter
-							position = { 0 0 }
-							ignoreinvisible = yes
-							max_update_rate = 4
-							visible = "[LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_change'), '(CFixedPoint)0')]"
-							text_single = {
-								size = { 74 20 }
-								autoresize = no
-								align = right|nobaseline
-								fontsize_min = 8
-								max_update_rate = 4
-								visible = "[GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)100')]"
-								default_format = "#color_red"
-								raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|0]@gold!"
-							}
-							text_single = {
-								size = { 74 20 }
-								autoresize = no
-								align = right|nobaseline
-								fontsize_min = 8
-								max_update_rate = 4
-								visible = "[And(GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)10'), LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)100'))]"
-								default_format = "#color_red"
-								raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|1]@gold!"
-							}
-							text_single = {
-								size = { 74 20 }
-								autoresize = no
-								align = right|nobaseline
-								fontsize_min = 8
-								max_update_rate = 4
-								visible = "[LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)10')]"
-								default_format = "#color_red"
-								raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|2]@gold!"
-							}
-						}
-					}
-					expand = {  }
+			flowcontainer = {
+				alwaystransparent = yes
+				parentanchor = top|right
+				position = { -10 64 }
+				ignoreinvisible = yes
+				max_update_rate = 4
+				visible = "[LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_change'), '(CFixedPoint)0')]"
+				text_single = {
+					autoresize = yes
+					max_update_rate = 4
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)100')]"
+					default_format = "#color_red"
+					raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|0]@gold!"
+				}
+				text_single = {
+					autoresize = yes
+					max_update_rate = 4
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)10'), LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)100'))]"
+					default_format = "#color_red"
+					raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|1]@gold!"
+				}
+				text_single = {
+					autoresize = yes
+					max_update_rate = 4
+					visible = "[LessThan_CFixedPoint(LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total'), '(CFixedPoint)10')]"
+					default_format = "#color_red"
+					raw_text = "[LocationView.GetLocation.MakeScope.ScriptValue('mnt_wealth_local_wealth_total')|2]@gold!"
 				}
 			}
 		}

@@ -1,5 +1,4 @@
 ﻿entrepot = {
-	ai_construct_weight = mnt_ai_weight_entrepot
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
@@ -29,7 +28,7 @@
 	
 	market_center_modifier = {
 		local_trade_center_power = 0.05 #M&T vanilla 0.1, stop markets from snowballing
-		maximum_stockpile_capacity = 100 #M&T from 20
+		maximum_stockpile_capacity = 20
 	}
 	
 	
@@ -41,7 +40,6 @@
 }
 
 trading_hub = {
-	ai_construct_weight = mnt_ai_weight_trading_hub
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
@@ -71,7 +69,7 @@ trading_hub = {
 	
 	market_center_modifier = {
 		local_trade_center_power = 0.05 #M&T vanilla 0.1, stop markets from snowballing
-		maximum_stockpile_capacity = 150 #M&T from 30
+		maximum_stockpile_capacity = 30
 	}
 	
 	
@@ -83,7 +81,6 @@ trading_hub = {
 }
 
 customs_house = {
-	ai_construct_weight = mnt_ai_weight_customs_house
 	audio_tier = 2
 	is_foreign = no
 	pop_type = burghers
@@ -114,7 +111,7 @@ customs_house = {
 	
 	market_center_modifier = {
 		local_trade_center_power = 0.05 #M&T vanilla 0.1, stop markets from snowballing
-		maximum_stockpile_capacity = 250 #M&T from 50
+		maximum_stockpile_capacity = 50
 	}
 	
 	
@@ -126,7 +123,6 @@ customs_house = {
 }
 
 stock_exchange = {
-	ai_construct_weight = mnt_ai_weight_stock_exchange
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
@@ -157,7 +153,7 @@ stock_exchange = {
 	
 	market_center_modifier = {
 		local_trade_center_power = 0.05 #M&T vanilla 0.1, stop markets from snowballing
-		maximum_stockpile_capacity = 375 #M&T from 75
+		maximum_stockpile_capacity = 75
 	}
 	
 	
@@ -169,7 +165,6 @@ stock_exchange = {
 }
 
 clearing_house = {
-	ai_construct_weight = mnt_ai_weight_clearing_house
 	audio_tier = 3
 	is_foreign = no
 	pop_type = burghers
@@ -200,7 +195,7 @@ clearing_house = {
 	
 	market_center_modifier = {
 		local_trade_center_power = 0.05 #M&T vanilla 0.1, stop markets from snowballing
-		maximum_stockpile_capacity = 500 #M&T from 100
+		maximum_stockpile_capacity = 100
 	}
 	
 	
@@ -212,7 +207,6 @@ clearing_house = {
 }
 
 market_warehouse = {
-	ai_construct_weight = mnt_ai_weight_market_warehouse
 	custom_tags = { mnt_level_cost_trade }
 	increase_per_level_cost = mnt_trade_increase_per_level_cost
 	audio_tier = 2
@@ -247,7 +241,7 @@ market_warehouse = {
 	}
 	
 	market_center_modifier = {
-		maximum_stockpile_capacity = 125 #M&T from 25
+		maximum_stockpile_capacity = 25
 	}
 	
 	
@@ -258,7 +252,6 @@ market_warehouse = {
 }
 
 funduq = { #https://es.wikipedia.org/wiki/Funduq
-	ai_construct_weight = mnt_ai_weight_funduq
 	audio_tier = 2
 	is_special = yes
 	is_foreign = no
@@ -308,7 +301,7 @@ funduq = { #https://es.wikipedia.org/wiki/Funduq
 	}
 	
 	market_center_modifier = {
-		maximum_stockpile_capacity = 250 #M&T from 50
+		maximum_stockpile_capacity = 50
 	}
 
 	construction_demand = funduq_building_construction

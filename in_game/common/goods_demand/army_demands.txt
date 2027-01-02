@@ -7,13 +7,11 @@
 #Recruitment:
 
 infantry_construction = {
-	firearms = 0.2
-	weaponry = 1.5
-	leather = 1
-	cloth = 1.2
+	firearms = 0.4
+	weaponry = 0.2
+	leather = 0.1
+	cloth = 0.15
 	category = regiment_construction
-	tools = 0.4
-	provisions = 1.98
 }
 
 heavy_infantry_construction = {
@@ -25,88 +23,66 @@ heavy_infantry_construction = {
 	category = regiment_construction
 }
 early_infantry_construction = {
-	weaponry = 1.5
-	leather = 1
+	weaponry = 0.2
+	leather = 0.1
 	category = regiment_construction
-	cloth = 1.2
-	tools = 0.4
-	provisions = 1.98
 }
 early_heavy_infantry_construction = {
-	weaponry = 1.5
-	leather = 1
-	tools = 0.4
+	weaponry = 0.4
+	leather = 0.1
+	tools = 0.2
 	category = regiment_construction
-	cloth = 1.2
-	provisions = 1.98
 }
 archer_infantry_construction = {
-	weaponry = 1.42
-	leather = 1
-	lumber = 0.12
+	weaponry = 0.1
+	leather = 0.1
+	lumber = 0.1
 	category = regiment_construction
-	cloth = 1.2
-	tools = 0.4
-	provisions = 1.98
 }
 
 pikemen_construction = {
-	weaponry = 1.46
-	lumber = 0.16
-	leather = 1.04
-	tools = 0.56
+	weaponry = 0.2
+	lumber = 0.2
+	leather = 0.2
+	tools = 0.1
 	category = regiment_construction
-	cloth = 1.2
-	provisions = 1.98
 }
 rifle_infantry_construction = {
-	firearms = 5 # 6x more expensive than muskets
-	weaponry = 2.1
-	leather = 1.6
+	firearms = 1.2 # 6x more expensive than muskets
+	weaponry = 0.2
+	leather = 0.1
 	category = regiment_construction
-	cloth = 3.1
-	paper = 0.48
-	liquor = 0.28
-	medicaments = 0.28
-	salt = 0.24
-	tools = 0.8
-	provisions = 1.98
-	saltpeter = 3.5
 }
 
 cavalry_construction = {
-	leather = 0.16
-	cloth = 0.16
-	horses = 1
-	weaponry = 0.2
-	category = regiment_construction
-	provisions = 7.92
-}
-heavy_cavalry_construction = {
 	leather = 0.2
 	cloth = 0.2
-	horses = 2
+	horses = 1.0
+	weaponry = 0.2
+	category = regiment_construction
+}
+heavy_cavalry_construction = {
+	leather = 0.4
+	cloth = 0.2
+	horses = 2.0
 	weaponry = 0.4
 	tools = 0.4
 	category = regiment_construction
-	provisions = 7.92
 }
 expensive_heavy_cavalry_construction = {
-	leather = 0.4
+	leather = 0.6
 	cloth = 0.4
-	horses = 4
-	weaponry = 0.8
+	horses = 2.4
+	weaponry = 1.0
 	tools = 0.8
 	category = regiment_construction
-	provisions = 7.92
 }
 
 steppe_horse_archers_construction = {
-	leather = 0.02
-	horses = 0.02
-	weaponry = 0.02
+	leather = 0.2
+	horses = 2.0
+	weaponry = 0.2
 	category = regiment_construction
-	provisions = 7.92
 }
 
 steppe_auxiliary_construction = {
@@ -117,104 +93,77 @@ steppe_auxiliary_construction = {
 
 
 artillery_construction = {
-	cannons = 2
-	copper = 0.4
+	cannons = 3.0
+	copper = 2.0
 	tin = 0.2
+	horses = 0.5
 	category = regiment_construction
-	provisions = 3.96
 }
 
 auxuliary_construction = {
-	tools = 0.08
-	leather = 0.08
+	tools = 0.2
+	leather = 0.1
+	copper = 0.2
 	category = regiment_construction
-	paper = 0.08
-	medicaments = 0.08
-	salt = 0.1
-	provisions = 1.2
 }
 
 elephant_auxiliary_construction = {
-	tools = 0.2
-	leather = 0.2
-	elephants = 0.8
+	tools = 0.3
+	leather = 0.3
+	copper = 0.5
+	tin = 0.3
+	elephants = 2.0
 	category = regiment_construction
-	paper = 0.2
-	medicaments = 0.2
-	cloth = 0.2
-	salt = 0.1
-	provisions = 1.2
 }
 
 elephant_cavalry_construction = {
 	leather = 0.2
 	cloth = 0.2
-	elephants = 4
+	elephants = 2.0
 	weaponry = 0.2
 	category = regiment_construction
-	provisions = 7.92
 }
 
 elephant_infantry_construction = {
-	leather = 1.08
-	cloth = 1.2
-	elephants = 2
-	weaponry = 1.7
+	leather = 0.2
+	cloth = 0.4
+	elephants = 2.0
+	weaponry = 0.4
 	category = regiment_construction
-	lumber = 2
-	tools = 0.4
-	provisions = 1.98
 }
 
 a_tribesmen_construction = {
-	weaponry = 1.32
+	weaponry = 0.1
 	category = regiment_construction
-	leather = 0.88
-	cloth = 1.2
-	tools = 0.4
-	provisions = 1.98
 }
 a_warriors_construction = {
-	weaponry = 1.5
-	leather = 1.08
+	weaponry = 0.2
+	leather = 0.2
 	category = regiment_construction
-	cloth = 1.2
-	tools = 0.4
-	provisions = 1.98
 }
 a_champions_construction = {
-	weaponry = 1.7
-	leather = 1.28
+	weaponry = 0.4
+	leather = 0.4
 	category = regiment_construction
-	cloth = 1.2
-	tools = 0.4
-	provisions = 1.98
 }
 a_chieftains_construction = {
-	weaponry = 1.7
-	leather = 1.28
+	weaponry = 0.4
+	leather = 0.4
 	jewelry = 0.2
 	category = regiment_construction
-	cloth = 1.2
-	tools = 0.4
-	provisions = 1.98
 }
 
 clan_retainers_construction = {
-	leather = 0.92
-	weaponry = 1.38
+	leather = 0.04
+	weaponry = 0.02
 	category = regiment_construction
-	cloth = 1.2
-	tools = 0.4
-	provisions = 1.98
 }
 
 clan_retainer_cavalry_construction = {
 	leather = 0.04
-	weaponry = 0.08
-	horses = 0.08
+	weaponry = 0.02
+	horses = 0.2
 	category = regiment_construction
-	provisions = 7.92
 }
 
 #Maintenance:
@@ -222,11 +171,9 @@ clan_retainer_cavalry_construction = {
 infantry_maintenance = {
 	provisions = 0.99
 	firearms = 0.1
-	weaponry = 0.75
-	leather = 0.5
+	weaponry = 0.1
+	leather = 0.06
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 
 
@@ -240,38 +187,31 @@ heavy_infantry_maintenance = {
 }
 early_infantry_maintenance = {
 	provisions = 0.99
-	weaponry = 0.75
-	leather = 0.5
+	weaponry = 0.1
+	leather = 0.06
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 early_heavy_infantry_maintenance = {
 	provisions = 0.99
-	weaponry = 0.75
-	leather = 0.5
+	weaponry = 0.1
+	leather = 0.06
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 archer_infantry_maintenance = {
 	provisions = 0.99
-	weaponry = 0.71
-	leather = 0.5
+	weaponry = 0.06
+	leather = 0.06
 	lumber = 0.06
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 
 pikemen_maintenance = {
 	provisions = 0.99
-	weaponry = 0.73
-	leather = 0.52
+	weaponry = 0.08
+	leather = 0.08
 	lumber = 0.08
-	tools = 0.28
+	tools = 0.08
 	category = regiment_maintenance
-	cloth = 0.6
 }
 
 steppe_horse_archers_maintenance  = {		#M&T reduced values because we made levies cost maintenance. These tribal cav where too expensive for Tribal Nations
@@ -283,17 +223,15 @@ steppe_horse_archers_maintenance  = {		#M&T reduced values because we made levie
 }
 rifle_infantry_maintenance = {
 	provisions = 0.99
-	firearms = 2.5 # 6x more expensive than muskets
-	weaponry = 1.05
-	leather = 0.8
+	firearms = 1.2 # 6x more expensive than muskets
+	weaponry = 0.2
+	leather = 0.2
 	category = regiment_maintenance
-	cloth = 1.55
-	paper = 0.24
-	liquor = 0.14
-	medicaments = 0.14
-	salt = 0.12
-	tools = 0.4
-	saltpeter = 1.75
+	cloth = 0.36
+	paper = 0.12
+	liquor = 0.08
+	medicaments = 0.06
+	salt = 0.06
 }
 
 
@@ -374,22 +312,18 @@ elephant_cavalry_maintenance = {
 
 elephant_infantry_maintenance = {
 	provisions = 0.99
-	leather = 0.54
-	elephants = 1
-	weaponry = 0.85
-	lumber = 1
+	leather = 0.1
+	elephants = 1.0
+	weaponry = 0.2
+	lumber = 1.0
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 
 camel_auxiliary_construction = {
-	camels = 0.2
-	leather = 0.08
+	camels = 0.3
+	leather = 0.1
+	tools = 0.1
 	category = regiment_construction
-	medicaments = 0.08
-	salt = 0.05
-	provisions = 1.2
 }
 
 camel_auxiliary_maintenance = {
@@ -402,12 +336,11 @@ camel_auxiliary_maintenance = {
 }
 
 camel_cavalry_early_construction = {
-	leather = 0.08
-	cloth = 0.08
+	leather = 0.1
+	cloth = 0.1
 	camels = 0.5
 	weaponry = 0.1
 	category = regiment_construction
-	provisions = 7.92
 }
 
 camel_cavalry_early_maintenance = {
@@ -420,35 +353,31 @@ camel_cavalry_early_maintenance = {
 }
 
 camel_cavalry_late_construction = {
-	leather = 0.12
-	cloth = 0.16
-	camels = 0.7
-	weaponry = 0.16
-	firearms = 0.5
+	leather = 0.1
+	cloth = 0.1
+	camels = 0.5
+	weaponry = 0.1
+	firearms = 0.15
 	category = regiment_construction
-	provisions = 7.92
-	saltpeter = 0.4
 }
 
 camel_cavalry_late_maintenance = {
 	provisions = 3.96
-	leather = 0.06
-	cloth = 0.08
-	camels = 0.35
-	weaponry = 0.08
-	firearms = 0.25
+	leather = 0.04
+	cloth = 0.04
+	camels = 0.25
+	weaponry = 0.05
+	firearms = 0.05
 	category = regiment_maintenance
-	saltpeter = 0.2
 }
 
 camel_heavy_cavalry_early_construction = {
-	leather = 0.2
+	leather = 0.4
 	cloth = 0.2
-	camels = 1
+	camels = 1.0
 	weaponry = 0.4
 	tools = 0.4
 	category = regiment_construction
-	provisions = 7.92
 }
 
 camel_heavy_cavalry_early_maintenance = {
@@ -462,36 +391,30 @@ camel_heavy_cavalry_early_maintenance = {
 }
 
 camel_heavy_cavalry_late_construction = {
-	leather = 0.28
-	cloth = 0.32
-	camels = 1.4
-	weaponry = 0.5
-	firearms = 0.6
-	tools = 0.52
+	leather = 0.4
+	cloth = 0.2
+	camels = 1.0
+	weaponry = 0.4
+	firearms = 0.15
+	tools = 0.4
 	category = regiment_construction
-	provisions = 7.92
-	saltpeter = 0.5
 }
 
 camel_heavy_cavalry_late_maintenance = {
 	provisions = 3.96
-	leather = 0.14
-	cloth = 0.16
-	camels = 0.7
-	weaponry = 0.25
-	firearms = 0.3
-	tools = 0.26
+	leather = 0.1
+	cloth = 0.1
+	camels = 0.5
+	weaponry = 0.2
+	firearms = 0.05
+	tools = 0.2
 	category = regiment_maintenance
-	saltpeter = 0.25
 }
 
 a_tribesmen_maintenance = {
 	provisions = 0.99
-	weaponry = 0.66
+	weaponry = 0.01
 	category = regiment_maintenance
-	leather = 0.44
-	cloth = 0.6
-	tools = 0.2
 }
 a_tribesmen_cavalry_maintenance = {
 	provisions = 3.96
@@ -500,37 +423,29 @@ a_tribesmen_cavalry_maintenance = {
 }
 a_warriors_maintenance = {
 	provisions = 0.99
-	weaponry = 0.75
-	leather = 0.54
+	weaponry = 0.1
+	leather = 0.1
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 a_champions_maintenance = {
 	provisions = 0.99
-	weaponry = 0.85
-	leather = 0.64
+	weaponry = 0.2
+	leather = 0.2
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 a_chieftains_maintenance = {
 	provisions = 0.99
-	weaponry = 0.85
-	leather = 0.64
+	weaponry = 0.2
+	leather = 0.2
 	jewelry = 0.1
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 
 clan_retainers_maintenance = {
 	provisions = 0.99
-	weaponry = 0.69
-	leather = 0.46
+	weaponry = 0.04
+	leather = 0.02
 	category = regiment_maintenance
-	cloth = 0.6
-	tools = 0.2
 }
 
 clan_retainer_cavalry_maintenance = {

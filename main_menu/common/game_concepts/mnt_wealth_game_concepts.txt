@@ -35,11 +35,6 @@ mnt_wealth_neglect = {
 	texture = "mods/mnt_wealth_neglect_peasants"
 }
 
-mnt_wealth_ration_wages = {
-	family = mnt_wealth_local_wealth
-	texture = "mods/mnt_wealth_ration_wages"
-}
-
 mnt_wealth_asset_seizure = {
 	family = mnt_wealth_local_wealth
 	texture = "location_icons/wealth"
@@ -58,11 +53,6 @@ mnt_wealth_investment_spending = {
 mnt_wealth_invested_wealth = {
 	family = mnt_wealth_local_wealth
 	texture = "map_modes/development"
-}
-
-mnt_wealth_provisions_demand = {
-	family = mnt_wealth_local_wealth
-	texture = "trade_goods/icon_goods_provisions"
 }
 
 # Game concepts for looting.

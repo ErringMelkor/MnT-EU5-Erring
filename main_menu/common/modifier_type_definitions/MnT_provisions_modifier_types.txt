@@ -70,77 +70,6 @@ provisions_used_for_minting = {
 	}
 }
 
-ban_exports_of_packaged_provisions = {
-	boolean=yes
-	game_data={
-		category=country
-	}
-}
-
-ban_imports_of_packaged_provisions = {
-	boolean=yes
-	game_data={
-		category=country
-	}
-}
-
-can_extract_packaged_provisions = {
-	boolean=yes
-	game_data={
-		category=country
-	}
-}
-
-local_packaged_provisions_output_modifier = {
-	percent=yes
-	game_data={
-		category=location
-	}
-}
-
-global_packaged_provisions_output_modifier = {
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-local_packaged_provisions_establishment_speed = {
-	percent=yes
-	game_data={
-		category=location
-	}
-}
-
-global_packaged_provisions_establishment_speed = {
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-global_packaged_provisions_pop_demand = {
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-packaged_provisions_impacts_inflation = {
-	percent=yes
-	game_data={
-		category=country
-	}
-}
-
-packaged_provisions_used_for_minting = {
-	boolean=yes
-	game_data={
-		category=country
-	}
-}
-
-# The levels that the farms in a location allow the Provisions Market and the Provisions Export Market, both together.
 local_provisions_max_levels = {
 	decimals=0
 	game_data={
@@ -152,14 +81,5 @@ global_provisions_max_levels = {
 	decimals=0
 	game_data={
 		category=country
-	}
-}
-
-# Provisions a month that buildings here buy for their own workers. It lowers the market's provisions demand and what the
-# peasants, laborers and soldiers pay for.
-local_peasants_provisions_demand_reduction = {
-	decimals=2
-	game_data={
-		category=location
 	}
 }
