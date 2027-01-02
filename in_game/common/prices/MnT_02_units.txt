@@ -18,11 +18,11 @@ REPLACE:army_heavy_infantry_build = {
 }
 
 REPLACE:army_heavy_infantry_reinforce = {
-	gold = 25
+	gold = 150 #M&T Phase 1: 60% of build gold (from 25 / 10%) to price battle gear/replacement losses
 	manpower = 1
 }
 REPLACE:army_heavy_infantry_maintenance = {
-	gold = 2.68
+	gold = 6.01
 	manpower = 0.02
 }
 
@@ -33,11 +33,11 @@ REPLACE:army_light_infantry_build = {
 }
 
 REPLACE:army_light_infantry_reinforce = {
-	gold = 20
+	gold = 120 #M&T Phase 1: 60% of build gold (from 20 / 10%)
 	manpower = 1
 }
 REPLACE:army_light_infantry_maintenance = {
-	gold = 2.68
+	gold = 6.01
 	manpower = 0.02
 }
 
@@ -48,11 +48,11 @@ REPLACE:army_heavy_cavalry_build = {
 }
 
 REPLACE:army_heavy_cavalry_reinforce = {
-	gold = 75
+	gold = 450 #M&T Phase 1: 60% of build gold (from 75 / 10%)
 	manpower = 1
 }
 REPLACE:army_heavy_cavalry_maintenance = {
-	gold = 9.13
+	gold = 11.11
 	manpower = 0.04
 }
 
@@ -63,11 +63,11 @@ REPLACE:army_light_cavalry_build = {
 }
 
 REPLACE:army_light_cavalry_reinforce = {
-	gold = 50
+	gold = 300 #M&T Phase 1: 60% of build gold (from 50 / 10%)
 	manpower = 1
 }
 REPLACE:army_light_cavalry_maintenance = {
-	gold = 8.7
+	gold = 10.68
 	manpower = 0.04
 }
 
@@ -78,11 +78,11 @@ REPLACE:army_auxiliary_build = {
 }
 
 REPLACE:army_auxiliary_reinforce = {
-	gold = 40
+	gold = 300 #M&T Phase 1: 60% of build gold (from 40 / 8%)
 	manpower = 1
 }
 REPLACE:army_auxiliary_maintenance = {
-	gold = 1.75
+	gold = 2.05
 	manpower = 0.02
 }
 
@@ -151,7 +151,7 @@ REPLACE:navy_transport_maintenance = {
 }
 
 REPLACE:army_artillery_maintenance = {
-	gold = 7.73
+	gold = 8.72
 	manpower = 0.04
 }
 
@@ -161,7 +161,7 @@ REPLACE:army_artillery_build = {
 }
 
 REPLACE:army_artillery_reinforce = {
-	gold = 100
+	gold = 600 #M&T Phase 1: 60% of build gold (from 100 / 10%)
 	manpower = 1
 }
 
@@ -171,7 +171,7 @@ REPLACE:a_clan_retainers_build = {
 }
 
 REPLACE:a_clan_retainers_reinforce = {
-	gold = -15
+	gold = -90 #M&T Phase 1: keeps net 60 (60% of 100 build)
 	manpower = 0
 }
 
@@ -181,7 +181,7 @@ REPLACE:a_clan_retainer_cavalry_build = {
 }
 
 REPLACE:a_clan_retainer_cavalry_reinforce = {
-	gold = -25
+	gold = -150 #M&T Phase 1: keeps net 300 (60% of 500 build)
 	manpower = 0
 }
 

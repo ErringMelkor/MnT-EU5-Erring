@@ -1,4 +1,5 @@
 ﻿bailiff = {
+	ai_construct_weight = mnt_ai_weight_bailiff
 	custom_tags = { mnt_admin_building mnt_admin_policing }
 	audio_tier = 2
 	is_foreign = no
@@ -19,62 +20,20 @@
 	
 	forbidden_for_estates = yes
 	
-	location_potential = {
-		is_overseas_for_owner = no
-	}
-	
-	allow = {
-		custom_tooltip = {
-			text = no_local_bailiff_tt
-			trigger_if = {
-				limit = {
-					scope:actor = {
-						modifier:num_bailiffs <= 0
-					}
-				}
-				always = no
-			}
-			trigger_else = {
-				scope:actor = {
-					total_building_levels_including_construction:bailiff < modifier:num_bailiffs
-				}
-			}
-		}
-		owner = scope:actor #not in subjects
-		NOR = {
-			has_building = building_type:local_governor
-			has_building = building_type:mnt_local_governor_t2
-			has_building = building_type:mnt_local_governor_t3
-			has_building = building_type:naval_governor
-			has_building = building_type:lieutenancy
-			has_building = building_type:italian_administration_center
-			has_building = building_type:kings_manor
-			has_building = building_type:itinerant_court_seat
-			has_building = building_type:ostrog
-			has_building = building_type:bulgarian_administration_center
-			has_building = building_type:seljuk_mint
-		}
+	# Disabled. Governors give reach and the Bailiff's Court gives control, so the bailiff had no job left.
+	country_potential = {
+		always = no
 	}
 
-	remove_if = {
-		location = {
-			OR = {
-				has_building_with_at_least_one_level = local_governor
-				has_building_with_at_least_one_level = mnt_local_governor_t2
-				has_building_with_at_least_one_level = mnt_local_governor_t3
-				has_building_with_at_least_one_level = naval_governor
-				has_building_with_at_least_one_level = lieutenancy
-				has_building_with_at_least_one_level = italian_administration_center
-				has_building_with_at_least_one_level = kings_manor
-				has_building_with_at_least_one_level = itinerant_court_seat
-				has_building_with_at_least_one_level = ostrog
-				has_building_with_at_least_one_level = bulgarian_administration_center
-				has_building_with_at_least_one_level = seljuk_mint
-			}
-		}
+	allow = {
+		always = no
 	}
-	
-	
+
+	# Clears the bailiffs that older saves still have.
+	remove_if = {
+		always = yes
+	}
+
 	unique_production_methods = {
 		bailiff_input = {
 			icon_type = building_type
@@ -88,19 +47,21 @@
 	}
 
 	modifier = {
-		local_proximity_source = 15 #M&T from 25 (vanilla max_control): single-tile rural control without undercutting Local Governors
-		local_nobles_estate_power = 1.0
-		local_peasant_enfranchisment = -0.1
+		local_proximity_source = 20
+		local_crown_estate_power = 0.15
+		local_unrest = -0.10
+		local_separatism = -0.10
 	}
 }
 
 fishing_village = {
+	ai_construct_weight = mnt_ai_weight_fishing_village
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
 	max_levels = rural_building_cap
 	pop_type = peasants
-	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_peasants mnt_weight_food mnt_level_cost_rural }
+	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_peasants mnt_weight_food mnt_level_cost_rural mnt_output_naval_supplies mnt_output_pottery }
 	startup_ramp_target = rural_startup_ramp_target
 	category = village_category
 	is_village = yes
@@ -115,27 +76,17 @@ fishing_village = {
 		is_coastal = yes
 	}
 
-	# Side crafts of a fishing village; the fish itself comes from the fishing method below
+	# Side crafts of a fishing village
 	possible_production_methods = {
 		coastal_boatyard
 		rural_pottery_maker
 	}
 
+	# The 1k peasants a level employs stop growing their own food, so the village grows it for them.
 	unique_production_methods = {
-		fishing_village_provisions = { # generated: tools/generators_from_game_data/generators/provisions_methods
-			fish = 0.18 # 2.16 food at 12 per fish
-
+		fishing_village_provisions = {
 			produced = provisions
-			output = 0.22 # input food 2.16, output food 2.2
-
-			category = building_maintenance
-		}
-	}
-
-	unique_production_methods = {
-		fishing_village_fish = {
-			produced = fish
-			output = 0.18 # 2.16 food at 12 per fish, the provisions input
+			output = 0.11 # food 1.1, the subsistence food (SUBSISTENCE_AGRICULTURE) of 1k peasants
 
 			category = building_maintenance
 		}
@@ -152,6 +103,7 @@ fishing_village = {
 		harbor_suitability = 0.02
 
 		local_sailors = 0.001
+		local_provisions_output_modifier = mnt_wealth_provisions_output_per_level
 	}
 
 	raw_modifier = {
@@ -162,12 +114,13 @@ fishing_village = {
 
 
 farming_village = {
+	ai_construct_weight = mnt_ai_weight_farming_village
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
 	max_levels = rural_building_cap
 	pop_type = peasants
-	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_peasants mnt_weight_food mnt_level_cost_rural }
+	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_peasants mnt_weight_food mnt_level_cost_rural mnt_output_beer mnt_output_liquor }
 	startup_ramp_target = rural_startup_ramp_target
 	category = village_category
 	is_village = yes
@@ -194,22 +147,11 @@ farming_village = {
 		rural_distillery
 	}
 
+	# The 1k peasants a level employs stop growing their own food, so the village grows it for them.
 	unique_production_methods = {
-		farming_village_wheat_provisions = { # generated: tools/generators_from_game_data/generators/provisions_methods
-			wheat = 0.16 # 2.24 food at 14 per wheat
-
+		farming_village_wheat_provisions = {
 			produced = provisions
-			output = 0.22 # input food 2.24, output food 2.2
-
-			category = building_maintenance
-		}
-
-	}
-
-	unique_production_methods = {
-		farming_village_wheat = {
-			produced = wheat
-			output = 0.16 # 2.24 food at 14 per wheat, the provisions input
+			output = 0.11 # food 1.1, the subsistence food (SUBSISTENCE_AGRICULTURE) of 1k peasants
 
 			category = building_maintenance
 		}
@@ -220,16 +162,19 @@ farming_village = {
 		#local_monthly_food = 2.0	#provisions is the only food now
 		#local_peasants_estate_power = 0.02
 		free_building_levels = 1
+		local_provisions_output_modifier = mnt_wealth_provisions_output_per_level
+		local_population_capacity_modifier = -0.002
 	}
 }
 
 forest_village = {
+	ai_construct_weight = mnt_ai_weight_forest_village
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
 	max_levels = rural_building_cap
 	pop_type = peasants
-	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_peasants mnt_weight_food mnt_level_cost_rural }
+	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_peasants mnt_weight_food mnt_level_cost_rural mnt_output_leather mnt_output_tar mnt_output_beeswax }
 	startup_ramp_target = rural_startup_ramp_target
 	category = village_category
 	is_village = yes
@@ -253,21 +198,11 @@ forest_village = {
 		forest_tar_burning
 	}
 
+	# The 1k peasants a level employs stop growing their own food, so the village grows it for them.
 	unique_production_methods = {
-		forest_village_provisions = { # generated: tools/generators_from_game_data/generators/provisions_methods
-			wild_game = 0.24
-
+		forest_village_provisions = {
 			produced = provisions
-			output = 0.22 # input food 2.16, output food 2.2
-
-			category = building_maintenance
-		}
-	}
-
-	unique_production_methods = {
-		forest_village_game = {
-			produced = wild_game
-			output = 0.24 # 2.16 food at 9 per game, the provisions input
+			output = 0.11 # food 1.1, the subsistence food (SUBSISTENCE_AGRICULTURE) of 1k peasants
 
 			category = building_maintenance
 		}
@@ -279,6 +214,7 @@ forest_village = {
 		local_peasant_enfranchisment = 0.01
 		local_food_capacity = 20
 
+		local_provisions_output_modifier = mnt_wealth_provisions_output_per_level
 	}
 	raw_modifier = {
 		local_laborers_desired_pop = 0.1
@@ -287,6 +223,7 @@ forest_village = {
 }
 
 market_village = {
+	ai_construct_weight = mnt_ai_weight_market_village
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
@@ -299,7 +236,7 @@ market_village = {
 	employment_size = mnt_village_employment_size
 	build_time = village_build_time
 	construction_demand = village_construction
-	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_peasants mnt_output_tools mnt_level_cost_rural }
+	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_peasants mnt_output_tools mnt_level_cost_rural mnt_output_weaponry mnt_output_jewelry }
 
 	rural_settlement = yes
 	possible_production_methods = {
@@ -312,7 +249,7 @@ market_village = {
 	unique_production_methods = {
 		market_village_provisions = {
 			produced = provisions
-			output = 0.22 # food 2.2, the subsistence food (SUBSISTENCE_AGRICULTURE) of 1k peasants
+			output = 0.11 # food 1.1, the subsistence food (SUBSISTENCE_AGRICULTURE) of 1k peasants
 
 			category = building_maintenance
 		}
@@ -327,6 +264,7 @@ market_village = {
 		local_peasants_estate_power = 0.25
 		local_peasant_enfranchisment = 0.01
 
+		local_provisions_output_modifier = mnt_wealth_provisions_output_per_level
 	}
 	raw_modifier = {
 		local_burghers_desired_pop = 0.01
@@ -336,6 +274,7 @@ market_village = {
 }
 
 rural_glassmaker = {
+	ai_construct_weight = mnt_ai_weight_rural_glassmaker
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
@@ -362,10 +301,10 @@ rural_glassmaker = {
 		# AI stops building rural cottage industry from Age 4 (Reformation) onward; players remain unrestricted.
 		trigger_if = {
 			limit = {
-				exists = scope:actor
-				scope:actor = { is_ai = yes }
+				exists = owner
+				owner = { is_ai = yes }
 			}
-			scope:actor = { NOT = { current_age_or_later = { age = age_4_reformation } } }
+			owner = { NOT = { current_age_or_later = { age = age_4_reformation } } }
 		}
 	}
 
@@ -390,10 +329,12 @@ rural_glassmaker = {
 
 	modifier = {
 		free_building_levels = 1
+		local_glass_output_modifier = mnt_wealth_glass_output_per_level
 	}
 }
 
 rural_blacksmith = {
+	ai_construct_weight = mnt_ai_weight_rural_blacksmith
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
@@ -424,10 +365,10 @@ rural_blacksmith = {
 		# AI stops building rural cottage industry from Age 4 (Reformation) onward; players remain unrestricted.
 		trigger_if = {
 			limit = {
-				exists = scope:actor
-				scope:actor = { is_ai = yes }
+				exists = owner
+				owner = { is_ai = yes }
 			}
-			scope:actor = { NOT = { current_age_or_later = { age = age_4_reformation } } }
+			owner = { NOT = { current_age_or_later = { age = age_4_reformation } } }
 		}
 	}
 
@@ -487,10 +428,12 @@ rural_blacksmith = {
 
 	modifier = {
 		free_building_levels = 1
+		local_tools_output_modifier = mnt_wealth_tools_output_per_level
 	}
 }
 
 rural_clothmaker = {
+	ai_construct_weight = mnt_ai_weight_rural_clothmaker
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
@@ -514,10 +457,10 @@ rural_clothmaker = {
 		# AI stops building rural cottage industry from Age 4 (Reformation) onward; players remain unrestricted.
 		trigger_if = {
 			limit = {
-				exists = scope:actor
-				scope:actor = { is_ai = yes }
+				exists = owner
+				owner = { is_ai = yes }
 			}
-			scope:actor = { NOT = { current_age_or_later = { age = age_4_reformation } } }
+			owner = { NOT = { current_age_or_later = { age = age_4_reformation } } }
 		}
 	}
 
@@ -569,16 +512,18 @@ rural_clothmaker = {
 	
 	modifier = {
 		free_building_levels = 1
+		local_cloth_output_modifier = mnt_wealth_cloth_output_per_level
 	}
 }
 
 charcoal_maker = {
+	ai_construct_weight = mnt_ai_weight_charcoal_maker
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
 	pop_type = laborers
 	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_output_coal mnt_level_cost_rural mnt_fprod_incorporable }
-	max_levels = rural_building_cap
+	max_levels = mnt_domestic_charcoal_maker_max_level
 	startup_ramp_target = rural_startup_ramp_target
 	
 	employment_size = mnt_rural_industry_t1_employment
@@ -643,16 +588,18 @@ charcoal_maker = {
 
 	modifier = {
 		free_building_levels = 1
+		local_coal_output_modifier = mnt_wealth_coal_output_per_level
 	}
 }
 
 improved_charcoal_maker = {
+	ai_construct_weight = mnt_ai_weight_improved_charcoal_maker
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 2
 	is_foreign = no
 	pop_type = laborers
 	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_output_coal mnt_level_cost_rural mnt_fprod_incorporable }
-	max_levels = rural_building_cap
+	max_levels = mnt_domestic_improved_charcoal_maker_max_level
 	startup_ramp_target = rural_startup_ramp_target
 	
 	employment_size = mnt_rural_industry_t2_employment
@@ -716,16 +663,18 @@ improved_charcoal_maker = {
 	construction_demand = guild_construction
 	modifier = {
 		free_building_levels = 1
+		local_coal_output_modifier = mnt_wealth_coal_output_per_level
 	}
 }
 
 mnt_retort_charcoal_works = {
+	ai_construct_weight = mnt_ai_weight_mnt_retort_charcoal_works
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 3
 	is_foreign = no
 	pop_type = laborers
 	custom_tags = { mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_output_coal mnt_level_cost_rural mnt_fprod_incorporable }
-	max_levels = rural_building_cap
+	max_levels = mnt_domestic_mnt_retort_charcoal_works_max_level
 	startup_ramp_target = rural_startup_ramp_target
 
 	employment_size = mnt_rural_industry_t3_employment
@@ -790,10 +739,12 @@ mnt_retort_charcoal_works = {
 	construction_demand = guild_construction
 	modifier = {
 		free_building_levels = 1
+		local_coal_output_modifier = mnt_wealth_coal_output_per_level
 	}
 }
 
 elephant_hunting_grounds = {
+	ai_construct_weight = mnt_ai_weight_elephant_hunting_grounds
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
@@ -854,6 +805,7 @@ elephant_hunting_grounds = {
 	modifier = {
 		#MnT removed: local_monthly_food_modifier = -0.05
 		free_building_levels = 1
+		local_ivory_output_modifier = mnt_wealth_ivory_output_per_level
 	}
 	raw_modifier = {
 		local_nobles_desired_pop = 0.010
@@ -868,84 +820,43 @@ windmill = {
 	audio_category = industry
 	is_foreign = no
 	pop_type = laborers
-	max_levels = windmill_max_level
-
-	# Infrastructure, so employment systems that prioritise infrastructure staff it first
-	category = infrastructure_category
+	max_levels = 1
 
 	employment_size = mnt_basic_industry_employment
+
+	category = rgo_enhancement_category
 
 	rural_settlement = yes
 	town = yes
 	city = yes
 	megalopolis = yes
 
-	# Shown where wheat or legumes can grow; their built farm levels here set how many levels it may have
 	location_potential = {
-		OR = {
-			custom_tooltip = { text = MNT_RGO_TT_WHEAT has_variable = mnt_rgo_elig_wheat }
-			custom_tooltip = { text = MNT_RGO_TT_LEGUMES has_variable = mnt_rgo_elig_legumes }
+		custom_tooltip = {
+			text = MNT_RGO_TT_WHEAT
+			has_variable = mnt_rgo_elig_wheat
 		}
-#		raw_material = goods:rice #rice_staple
-#		raw_material = goods:millet #millet_staple
+	}
+
+	unique_production_methods = {
+
+		windmill_maintenance = {
+			icon_type = building_type
+			icon = windmill
+			tools = 0.025
+			lumber = 0.05
+			cloth = 0.05
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_wheat_output_modifier = 0.2
+		free_building_levels = 1
 	}
 
 	build_time = rural_build_time
 
-	# Mills the location's grain and pulses into provisions. Irrigation, not the windmill, raises the wheat harvest.
-	unique_production_methods = {
-		windmill_grain = { # generated: tools/generators_from_game_data/generators/provisions_methods
-			wheat = 0.43
-
-			produced = provisions
-			output = 0.45 # input food 6.02, output food 4.5
-
-			category = guild_input
-		}
-
-		windmill_legumes = { # generated: tools/generators_from_game_data/generators/provisions_methods
-			legumes = 0.6
-
-			produced = provisions
-			output = 0.45 # input food 6, output food 4.5
-
-			category = guild_input
-		}
-
-		windmill_grain_and_pulses = { # generated: tools/generators_from_game_data/generators/provisions_methods
-			wheat = 0.3
-			legumes = 0.18
-
-			produced = provisions
-			output = 0.45 # input food 6, output food 4.5
-
-			category = guild_input
-		}
-
-		windmill_pulses_and_grain = { # generated: tools/generators_from_game_data/generators/provisions_methods
-			legumes = 0.42
-			wheat = 0.13
-
-			produced = provisions
-			output = 0.45 # input food 6.02, output food 4.5
-
-			category = guild_input
-		}
-	}
-
-	# Packaging goes last, so the AI margin check reads the best packaging method
-	possible_production_methods = {
-		packaging_flour_sacks
-		packaging_ships_biscuit
-		packaging_barreled
-		packaging_glass_jars
-	}
-
-	modifier = {
-		free_building_levels = 1
-	}
-
-	custom_tags = { guild mnt_wealth_peasants_estate_construction_allowed mnt_employs_laborers mnt_output_provisions }
 	construction_demand = farm_constructions
 }
 
@@ -1048,7 +959,8 @@ sawmill = {
 }
 
 sheep_farms = {
-	custom_tags = { mnt_level_cost_rural }
+	ai_construct_weight = mnt_ai_weight_sheep_farms
+	custom_tags = { mnt_level_cost_rural mnt_output_wool }
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
@@ -1116,6 +1028,9 @@ sheep_farms = {
 
 
 	construction_demand = farm_constructions
+	modifier = {
+		local_wool_output_modifier = mnt_wealth_wool_output_per_level
+	}
 }
 
 settlement_building = {
@@ -1147,6 +1062,9 @@ settlement_building = {
 
 	possible_production_methods = {
 		colony_maintenance
+		mnt_settlement_stone
+		mnt_settlement_masonry
+		mnt_settlement_lumber
 	}
 	construction_demand = colony_construction
 
@@ -1154,13 +1072,14 @@ settlement_building = {
 	build_time = village_build_time
 	
 	modifier = {
-		local_migration_attraction = 1.5 #M&T from 1.0
-		#local_population_growth = 0.01 #removed by M&T
+		local_migration_attraction = 1		#Toned back down to Vanilla level
+		local_population_growth = 0.005		#M&T halved vs Vanilla
 	}
 	
 }
 
 village_granary = {
+	ai_construct_weight = mnt_ai_weight_village_granary
 	audio_tier = 2
 	is_foreign = no
 	pop_type = laborers
@@ -1170,6 +1089,7 @@ village_granary = {
 	AI_ignore_available_worker_flag = yes
 
 	category = infrastructure_category
+	forbidden_for_estates = yes
 
 	rural_settlement = yes
 	town = no
@@ -1234,7 +1154,8 @@ kilwan_shipwrights = {
 
 #special building to occupy tribes herding sheep
 transhumant_wool_pasture = {
-	custom_tags = { mnt_level_cost_rural }
+	ai_construct_weight = mnt_ai_weight_transhumant_wool_pasture
+	custom_tags = { mnt_level_cost_rural mnt_output_wool }
 	increase_per_level_cost = mnt_rural_increase_per_level_cost
 	audio_tier = 1
 	is_foreign = no
@@ -1296,12 +1217,15 @@ transhumant_wool_pasture = {
 
 	modifier = {	
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_wool_output_modifier = mnt_wealth_wool_output_per_level
+		local_population_capacity_modifier = -0.004	
 	}
 }
 
 reedbed_hunting_camps = {
+	ai_construct_weight = mnt_ai_weight_reedbed_hunting_camps
+	custom_tags = { mnt_output_fish }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1363,8 +1287,8 @@ reedbed_hunting_camps = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_fish_output_modifier = mnt_wealth_fish_output_per_level
 	}
 
 	raw_modifier = {
@@ -1373,6 +1297,8 @@ reedbed_hunting_camps = {
 }
 
 caravan_herding_camps = {
+	ai_construct_weight = mnt_ai_weight_caravan_herding_camps
+	custom_tags = { mnt_output_camels }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1436,12 +1362,15 @@ caravan_herding_camps = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_camels_output_modifier = mnt_wealth_camels_output_per_level
+		local_population_capacity_modifier = -0.004
 	}
 }
 
 cold_dryland_herding_camps = {
+	ai_construct_weight = mnt_ai_weight_cold_dryland_herding_camps
+	custom_tags = { mnt_output_livestock mnt_output_wool }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1516,12 +1445,15 @@ cold_dryland_herding_camps = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_provisions_output_modifier = mnt_wealth_provisions_output_per_level
+		local_population_capacity_modifier = -0.004
 	}
 }
 
 steppe_horse_herding_camps = {
+	ai_construct_weight = mnt_ai_weight_steppe_horse_herding_camps
+	custom_tags = { mnt_output_horses }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1577,12 +1509,15 @@ steppe_horse_herding_camps = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_horses_output_modifier = mnt_wealth_horses_output_per_level
+		local_population_capacity_modifier = -0.004
 	}
 }
 
 steppe_herding_camps = {
+	ai_construct_weight = mnt_ai_weight_steppe_herding_camps
+	custom_tags = { mnt_output_wool }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1646,12 +1581,15 @@ steppe_herding_camps = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_wool_output_modifier = mnt_wealth_wool_output_per_level
+		local_population_capacity_modifier = -0.004
 	}
 }
 
 boreal_trapping_camps = {
+	ai_construct_weight = mnt_ai_weight_boreal_trapping_camps
+	custom_tags = { mnt_output_fur mnt_output_wild_game }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1723,12 +1661,14 @@ boreal_trapping_camps = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_provisions_output_modifier = mnt_wealth_provisions_output_per_level
 	}
 }
 
 forest_foraging_camps = {
+	ai_construct_weight = mnt_ai_weight_forest_foraging_camps
+	custom_tags = { mnt_output_beeswax }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1777,12 +1717,14 @@ forest_foraging_camps = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_beeswax_output_modifier = mnt_wealth_beeswax_output_per_level
 	}
 }
 
 savanna_herding_camps = {
+	ai_construct_weight = mnt_ai_weight_savanna_herding_camps
+	custom_tags = { mnt_output_livestock }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1846,12 +1788,15 @@ savanna_herding_camps = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_livestock_output_modifier = mnt_wealth_livestock_output_per_level
+		local_population_capacity_modifier = -0.004
 	}
 }
 
 upland_summer_pastures = {
+	ai_construct_weight = mnt_ai_weight_upland_summer_pastures
+	custom_tags = { mnt_output_wool }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1915,8 +1860,9 @@ upland_summer_pastures = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_wool_output_modifier = mnt_wealth_wool_output_per_level
+		local_population_capacity_modifier = -0.004
 	}
 
 	raw_modifier = {
@@ -1925,6 +1871,8 @@ upland_summer_pastures = {
 }
 
 wood_pastures = {
+	ai_construct_weight = mnt_ai_weight_wood_pastures
+	custom_tags = { mnt_output_livestock }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -1988,12 +1936,15 @@ wood_pastures = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_livestock_output_modifier = mnt_wealth_livestock_output_per_level
+		local_population_capacity_modifier = -0.004
 	}
 }
 
 forest_hunting_lodges = {
+	ai_construct_weight = mnt_ai_weight_forest_hunting_lodges
+	custom_tags = { mnt_output_fur mnt_output_wild_game }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -2065,12 +2016,14 @@ forest_hunting_lodges = {
 
 	modifier = {
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_provisions_output_modifier = mnt_wealth_provisions_output_per_level
 	}
 }
 
 open_country_hunting_camps = {
+	ai_construct_weight = mnt_ai_weight_open_country_hunting_camps
+	custom_tags = { mnt_output_wild_game }
 	audio_tier = 1
 	is_foreign = no
 	max_levels = mnt_tribal_livelihood_cap
@@ -2131,7 +2084,109 @@ open_country_hunting_camps = {
 
 	modifier = {	
 		local_tribes_estate_power = 0.05
-		local_tribal_promotion = -0.05
 		free_building_levels = 1
+		local_wild_game_output_modifier = mnt_wealth_wild_game_output_per_level
 	}
+}
+
+# The Slave Market of a rural settlement: a third of its enslavement power for half of its upkeep.
+# It becomes a Slave Market when the settlement becomes a town (on_location_changed_rank in MnT_pulse.txt).
+mnt_rural_slave_market = {
+	ai_construct_weight = mnt_rural_slave_market_ai_construct_weight
+	increase_per_level_cost = mnt_rural_increase_per_level_cost
+	custom_tags = { mnt_wealth_burghers_estate_construction_allowed mnt_employs_burghers mnt_level_cost_rural mnt_weight_slave_market }
+	audio_tier = 1
+	is_foreign = no
+	max_levels = mnt_rural_slave_market_max_level
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = burghers
+
+	employment_size = 0.025
+	category = government_category
+
+	rural_settlement = yes
+
+	allow = {
+		mnt_slave_market_is_allowed_here = yes
+	}
+
+	remove_if = {
+		scope:actor = { has_slavery = no }
+	}
+
+	build_time = village_build_time
+
+	unique_production_methods = {
+		mnt_rural_slave_market_maintenance = {
+			icon_type = building_type
+			icon = mnt_rural_slave_market
+			leather = 0.06
+			tools = 0.05
+			weaponry = 0.05
+			paper = 0.015
+
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		building_enslavement_power = 0.005
+		local_slave_pop_satisfaction = -0.025
+	}
+
+	construction_demand = village_construction
+}
+
+# The only building that makes slaves_goods. One slaves_goods is a month of work by 1,000 slaves, so a level makes 1.
+# The game exports slaves only from a location with a building that makes the good, and sends captives there.
+mnt_slave_quarters = {
+	ai_construct_weight = mnt_ai_weight_mnt_slave_quarters
+	increase_per_level_cost = mnt_rural_increase_per_level_cost
+	custom_tags = { mnt_wealth_nobles_estate_construction_allowed mnt_wealth_burghers_estate_construction_allowed mnt_wealth_peasants_estate_construction_allowed mnt_employs_slaves mnt_output_slaves_goods mnt_level_cost_rural }
+	audio_tier = 1
+	is_foreign = no
+	max_levels = mnt_slave_quarters_max_level
+	startup_ramp_target = rural_startup_ramp_target
+	pop_type = slaves
+
+	employment_size = 1
+	category = basic_industry_category
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	allow = {
+		mnt_slaves_can_work_here = yes
+	}
+
+	remove_if = {
+		scope:actor = { has_slavery = no }
+	}
+
+	build_time = village_build_time
+
+	unique_production_methods = {
+		mnt_slave_quarters_labor = {
+			icon_type = goods
+			icon = slaves_goods
+			provisions = 0.1 # Food for the slaves, the same as the building's local_peasants_provisions_demand_reduction
+
+			produced = slaves_goods
+			output = 1
+
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		# A dummy modifier, only for player-facing UX. It does nothing in the engine, which sends captives to any building
+		# that can make slaves_goods.
+		local_receives_captives = yes
+		local_peasants_provisions_demand_reduction = 0.1
+		local_slaves_goods_output_modifier = mnt_wealth_slaves_goods_output_per_level
+	}
+
+	construction_demand = village_construction
 }
